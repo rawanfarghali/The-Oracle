@@ -1,0 +1,1727 @@
+<!DOCTYPE html>
+<!-- saved from url=(0032)https://oraclereads.netlify.app/ -->
+<html lang="en" data-theme="dark"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="MCRiQD4mmlMB6018SsqFDKUlBx6dlo531zxT3sy20bY">
+  <title>The Oracle</title>
+  <meta name="description" content="Ask your question. The Oracle answers.">
+  <meta name="keywords" content="oracle, decision maker, yes no, fortune, tarot, ask the oracle">
+  <meta name="author" content="The Oracle">
+  <link rel="canonical" href="https://oraclereads.netlify.app/">
+
+  <!-- Open Graph (WhatsApp, Instagram, Facebook) -->
+  <meta property="og:title" content="The Oracle">
+  <meta property="og:description" content="Ask your question. The Oracle answers.">
+  <meta property="og:url" content="https://oraclereads.netlify.app">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="The Oracle">
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="The Oracle">
+  <meta name="twitter:description" content="Ask your question. The Oracle answers.">
+
+  <!-- Theme color (browser bar on mobile) -->
+  <meta name="theme-color" content="#C8A830">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,&lt;svg xmlns=&#39;http://www.w3.org/2000/svg&#39; viewBox=&#39;0 0 100 100&#39;&gt;&lt;text y=&#39;.9em&#39; font-size=&#39;90&#39; fill=&#39;%23C8A830&#39;&gt;%E2%9C%A6&lt;/text&gt;&lt;/svg&gt;">
+  <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg xmlns=&#39;http://www.w3.org/2000/svg&#39; viewBox=&#39;0 0 100 100&#39;&gt;&lt;text y=&#39;.9em&#39; font-size=&#39;90&#39; fill=&#39;%23C8A830&#39;&gt;%E2%9C%A6&lt;/text&gt;&lt;/svg&gt;">
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+  <link href="./The Oraclehtm_files/css2" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F2EBD9;
+      --surface: #EDE5D4;
+      --border: #D4C9A8;
+      --border-sub: #C8BF9A;
+      --text-primary: #1A1020;
+      --text-muted: #9A8E6A;
+      --gold: #B8960A;
+      --gold-bright: #C8A830;
+      --nav-bg: #EDE5D4;
+    }
+    [data-theme="dark"] {
+      --bg: #120A18;
+      --surface: #1C1028;
+      --border: #281438;
+      --border-sub: #3A2050;
+      --text-primary: #EDE0F8;
+      --text-muted: #B090CC;
+      --gold: #C8A830;
+      --gold-bright: #E8C850;
+      --nav-bg: #0E0814;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; cursor: none; }
+    @media (hover: none) and (pointer: coarse) {
+      *, *::before, *::after { cursor: auto; }
+      #cursor { display: none !important; }
+    }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      min-height: 100vh;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    /* ── CURSOR ── */
+    #cursor { position: fixed; pointer-events: none; z-index: 99999; top: -50px; left: -50px; width: 0; height: 0; }
+    #cursor-star {
+      position: absolute; top: -12px; left: -12px;
+      width: 24px; height: 24px; display: flex; align-items: center; justify-content: center;
+      font-size: 22px; line-height: 1; color: var(--gold-bright);
+      transform: rotate(15deg); transition: transform 0.2s ease;
+      text-shadow: 0 0 6px rgba(200,168,48,0.7); user-select: none;
+    }
+    /* ── IRIS PULSE (idle) ── */
+    @keyframes iris-pulse {
+      0%,100% { transform: translate(-50%,-50%) scale(1); box-shadow: 0 0 24px rgba(74,32,128,0.5), inset 0 0 20px rgba(0,0,0,0.5); }
+      50%      { transform: translate(-50%,-50%) scale(1.06); box-shadow: 0 0 36px rgba(74,32,128,0.8), inset 0 0 24px rgba(0,0,0,0.6); }
+    }
+    .eye-iris { animation: iris-pulse 3s ease-in-out infinite; }
+    .eye-section.reading .eye-iris { animation: none; }
+
+    /* ── CURSOR HOVER: subtle scale for interactive elements ── */
+    #cursor.hover #cursor-star { transform: rotate(60deg) scale(1.5); text-shadow: 0 0 10px rgba(200,168,48,0.9); }
+
+    /* ── TOPBAR ── */
+    .topbar { display: flex; align-items: center; justify-content: space-between; padding: 16px 32px; border-bottom: 1px solid var(--border); }
+    .wordmark-title { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 28px; color: var(--text-primary); line-height: 1; }
+    .wordmark-title span { color: var(--gold); }
+    .wordmark-sub { font-family: 'Instrument Serif', serif; font-style: italic; font-size: 14px; color: var(--text-muted); margin-top: 4px; }
+    .theme-btn {
+      font-family: 'Lato', sans-serif; font-size: 11px; font-weight: 700;
+      color: var(--text-muted); background: transparent;
+      border: 1px solid var(--border-sub); border-radius: 2px;
+      padding: 6px 14px; letter-spacing: 0.06em; transition: color 0.2s, border-color 0.2s;
+    }
+    .theme-btn:hover { color: var(--text-primary); border-color: var(--gold); }
+
+    /* ── NAV ── */
+    .nav {
+      background: var(--nav-bg); border-bottom: 1px solid var(--border);
+      padding: 14px 32px; overflow-x: auto; scrollbar-width: none;
+      display: flex; justify-content: center;
+    }
+    .nav::-webkit-scrollbar { display: none; }
+    .nav-inner { display: flex; gap: 8px; }
+    .nav-tab {
+      font-family: 'Lato', sans-serif; font-weight: 700;
+      font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 10px 22px; border-radius: 2px; border: 1px solid var(--border-sub);
+      color: var(--text-muted); background: transparent;
+      white-space: nowrap; transition: color 0.2s, border-color 0.2s, background 0.2s;
+    }
+    .nav-tab.on { border-color: var(--gold); color: var(--gold); background: rgba(184,150,10,0.08); }
+    [data-theme="dark"] .nav-tab.on { background: rgba(200,168,48,0.08); }
+
+    /* ── DARK MODE: boost muted text visibility ── */
+    [data-theme="dark"] .left-top-label,
+    [data-theme="dark"] .sec-label,
+    [data-theme="dark"] .panel-label,
+    [data-theme="dark"] .oracle-asks-eyebrow,
+    [data-theme="dark"] .reading-eyebrow,
+    [data-theme="dark"] .last-reading-label,
+    [data-theme="dark"] .r-eyebrow-overlay { color: #9A70B8; }
+
+    [data-theme="dark"] .eye-status,
+    [data-theme="dark"] .helper,
+    [data-theme="dark"] .coin-tap-hint,
+    [data-theme="dark"] .skip-link,
+    [data-theme="dark"] .pickone-fate-text,
+    [data-theme="dark"] .result-line,
+    [data-theme="dark"] .last-reading-line,
+    [data-theme="dark"] .r-oneliner-overlay,
+    [data-theme="dark"] .wordmark-sub { color: #8A68A8; }
+
+    /* ── LAYOUT ── */
+    .main { display: grid; grid-template-columns: 52% 48%; min-height: calc(100vh - 120px); }
+    .left-col {
+      padding: 36px 40px; border-right: 1px solid var(--border);
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .left-top-label {
+      font-family: 'Lato', sans-serif; font-weight: 700;
+      font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--text-muted); margin-bottom: 20px; align-self: flex-start;
+    }
+    [data-theme="dark"] .left-top-label { color: #8A6AA0; }
+    .right-col { padding: 36px 36px; display: flex; flex-direction: column; justify-content: center; }
+
+    /* ── WHEEL ── */
+    .wheel-wrap { display: flex; flex-direction: column; align-items: center; width: 100%; margin-bottom: 28px; }
+    .wheel-container {
+      position: relative; display: inline-flex;
+      align-items: center; justify-content: center;
+      overflow: visible;
+    }
+    .wheel-glow-ring, .wheel-glow-ring-2 {
+      position: absolute; border-radius: 50%;
+      border: 1px solid rgba(184,150,10,0.28);
+      pointer-events: none;
+    }
+    .wheel-glow-ring   { inset: -8px; animation: eye-ring-idle 3.2s ease-in-out infinite; }
+    .wheel-glow-ring-2 { inset: -16px; animation: eye-ring-idle 3.2s ease-in-out infinite 1s; }
+    .needle {
+      width: 0; height: 0;
+      border-left: 10px solid transparent; border-right: 10px solid transparent;
+      border-top: 26px solid var(--gold-bright); margin-bottom: 6px;
+      filter: drop-shadow(0 0 6px rgba(200,168,48,0.6));
+    }
+    #wheel-svg {
+      border-radius: 50%; overflow: hidden; display: block;
+      transition: box-shadow 0.2s; max-width: 100%;
+    }
+    #wheel-svg:hover { filter: drop-shadow(0 0 12px rgba(200,168,48,0.3)); }
+
+    /* ── ORACLE EYE ── */
+    .eye-section {
+      display: none; flex-direction: column; align-items: center;
+      width: 100%; margin-bottom: 28px;
+    }
+    .eye-section.active { display: flex; }
+
+    .eye-container { position: relative; margin-bottom: 16px; }
+
+    .eye-glow-ring, .eye-glow-ring-2 {
+      position: absolute; border-radius: 50%;
+      border: 1px solid rgba(184,150,10,0.28);
+      pointer-events: none;
+    }
+    .eye-glow-ring   { inset: -14px; animation: eye-ring-idle 3.2s ease-in-out infinite; }
+    .eye-glow-ring-2 { inset: -26px; animation: eye-ring-idle 3.2s ease-in-out infinite 1s; }
+    @keyframes eye-ring-idle {
+      0%,100% { opacity: 0.35; transform: scale(1); }
+      50%      { opacity: 0.9;  transform: scale(1.025); }
+    }
+    @keyframes eye-ring-reading {
+      0%,100% { opacity: 0.2; transform: scale(0.97); }
+      50%      { opacity: 1;   transform: scale(1.05); }
+    }
+
+    .eye-outer {
+      border-radius: 50%; position: relative; overflow: hidden;
+      border: 2px solid var(--gold);
+      transition: box-shadow 0.6s ease;
+      cursor: none;
+    }
+    .eye-outer:hover { box-shadow: 0 0 0 8px var(--bg), 0 0 0 9px var(--border), 0 0 50px rgba(184,150,10,0.3) !important; }
+    /* concentric engraving rings */
+    .eye-outer::before {
+      content: ''; position: absolute; border-radius: 50%;
+      border: 1px solid rgba(184,150,10,0.28);
+      top: 13px; left: 13px; right: 13px; bottom: 13px;
+    }
+    .eye-outer::after {
+      content: ''; position: absolute; border-radius: 50%;
+      border: 1px solid rgba(184,150,10,0.18);
+      top: 26px; left: 26px; right: 26px; bottom: 26px;
+    }
+    .eye-shine {
+      position: absolute; inset: 0; border-radius: 50%;
+      background: radial-gradient(ellipse at 34% 27%, rgba(255,255,255,0.2) 0%, transparent 52%);
+      pointer-events: none; z-index: 10;
+    }
+    .eye-runes {
+      position: absolute; inset: 0; border-radius: 50%;
+      animation: rune-idle 22s linear infinite;
+      pointer-events: none; z-index: 2;
+    }
+    @keyframes rune-idle    { to { transform: rotate(360deg); } }
+    @keyframes rune-reading { to { transform: rotate(360deg); } }
+
+    .eye-iris {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      border: 2px solid var(--gold-bright);
+      transition: width 0.7s cubic-bezier(0.34,1.4,0.64,1),
+                  height 0.7s cubic-bezier(0.34,1.4,0.64,1),
+                  box-shadow 0.6s ease;
+      z-index: 3;
+    }
+    .eye-iris::before {
+      content: ''; position: absolute; inset: 7px; border-radius: 50%;
+      border: 1px solid rgba(200,168,48,0.18);
+    }
+    .eye-pupil {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      border: 1px solid rgba(200,168,48,0.3);
+      display: flex; align-items: center; justify-content: center;
+      transition: width 0.6s ease, height 0.6s ease;
+      z-index: 4;
+    }
+    .eye-star {
+      font-size: 14px; color: var(--gold-bright);
+      opacity: 0.75; transition: opacity 0.3s, transform 0.4s;
+    }
+
+    /* reading state classes applied to .eye-section */
+    .eye-section.reading .eye-glow-ring  { animation: eye-ring-reading 0.75s ease-in-out infinite; }
+    .eye-section.reading .eye-glow-ring-2 { animation: eye-ring-reading 0.75s ease-in-out infinite 0.2s; }
+    .eye-section.reading .eye-runes { animation: rune-idle 3s linear infinite; }
+    .eye-section.reading .eye-star  { opacity: 1; transform: rotate(45deg); }
+
+    .eye-status {
+      font-family: 'Instrument Serif', serif; font-style: italic;
+      font-size: 18px; color: var(--text-muted); text-align: center;
+      min-height: 20px; transition: opacity 0.35s; margin-top: 28px;
+    }
+
+    /* ── COIN ── */
+    /* ── COIN wrap ── */
+    .coin-wrap {
+      display: flex; flex-direction: column; align-items: center;
+      width: 100%; margin-bottom: 28px;
+    }
+    .coin-tap-hint {
+      font-family: 'Instrument Serif', serif; font-style: italic;
+      font-size: 18px; color: var(--text-muted); margin-top: 24px;
+      text-align: center; transition: opacity 0.3s;
+    }
+    .flip-btn-wrap { display: none; }
+    .coin-last-reading {
+      margin-top: 28px; padding: 14px 16px;
+      border: 1px solid var(--border); border-radius: 4px;
+      background: var(--surface); position: relative;
+      opacity: 0; transform: translateY(4px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      max-width: 420px; width: 100%;
+    }
+    .coin-last-reading.show { opacity: 1; transform: translateY(0); }
+    .coin-last-reading::before { content: ''; position: absolute; top: 8px; left: 8px; width: 10px; height: 10px; border-top: 1px solid var(--gold); border-left: 1px solid var(--gold); }
+    .coin-last-reading::after  { content: ''; position: absolute; bottom: 8px; right: 8px; width: 10px; height: 10px; border-bottom: 1px solid var(--gold); border-right: 1px solid var(--gold); }
+    @keyframes coin-pulse {
+      0%,100% { filter: drop-shadow(0 0 18px rgba(200,168,48,0.35)); }
+      50%      { filter: drop-shadow(0 0 36px rgba(200,168,48,0.6)); }
+    }
+    .coin-glow { animation: coin-pulse 2.5s ease-in-out infinite; border-radius: 50%; }
+    .coin-scene { perspective: 900px; }
+    #coin { position: relative; transform-style: preserve-3d; border-radius: 50%; cursor: none; }
+    .coin-face { position: absolute; inset: 0; border-radius: 50%; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden; }
+    .coin-heads { transform: rotateY(0deg); }
+    .coin-tails { transform: rotateY(180deg); }
+
+    /* ── BUTTONS ── */
+    .consult-btn, .flip-btn, .receive-btn {
+      width: 100%; max-width: 380px;
+      border-radius: 2px; border: 1px solid var(--gold);
+      color: var(--gold); background: transparent;
+      font-family: 'Lato', sans-serif; font-weight: 700;
+      font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
+      padding: 13px 10px; transition: background 0.2s, color 0.2s;
+    }
+    .consult-btn:hover:not(:disabled), .flip-btn:hover:not(:disabled), .receive-btn:hover:not(:disabled) { background: rgba(184,150,10,0.1); }
+    [data-theme="dark"] .consult-btn:hover:not(:disabled),
+    [data-theme="dark"] .flip-btn:hover:not(:disabled),
+    [data-theme="dark"] .receive-btn:hover:not(:disabled) { background: rgba(200,168,48,0.1); }
+    .consult-btn:disabled, .flip-btn:disabled, .receive-btn:disabled { opacity: 0.5; }
+
+    /* ── VIBE TAGS ── */
+    #vibe-section { width: 100%; max-width: 380px; }
+    hr.div { border: none; border-top: 1px solid var(--border); margin: 20px 0; opacity: 0.5; width: 100%; max-width: 380px; }
+    .sec-label { font-family: 'Lato', sans-serif; font-weight: 700; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 12px; }
+    .vibe-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .vibe-tag { font-family: 'Lato', sans-serif; font-weight: 700; font-size: 9px; padding: 5px 11px; border-radius: 2px; border: 1px solid; transition: background 0.2s; }
+    .vibe-tag[data-v="chaotic"]    { border-color: #3A1868; color: #3A1868; background: rgba(74,32,128,0.07); }
+    .vibe-tag[data-v="wise"]       { border-color: #145A3A; color: #145A3A; background: rgba(27,107,74,0.07); }
+    .vibe-tag[data-v="cowards"]    { border-color: #6A2010; color: #6A2010; background: rgba(122,42,24,0.07); }
+    .vibe-tag[data-v="villain"]    { border-color: #5A1840; color: #5A1840; background: rgba(107,32,72,0.07); }
+    .vibe-tag[data-v="chaotic"].on { background: rgba(74,32,128,0.22); }
+    .vibe-tag[data-v="wise"].on    { background: rgba(27,107,74,0.22); }
+    .vibe-tag[data-v="cowards"].on { background: rgba(122,42,24,0.22); }
+    .vibe-tag[data-v="villain"].on { background: rgba(107,32,72,0.22); }
+    [data-theme="dark"] .vibe-tag[data-v="chaotic"]    { border-color: #4A2080; color: #B090E8; background: rgba(74,32,128,0.1); }
+    [data-theme="dark"] .vibe-tag[data-v="wise"]       { border-color: #1B6B4A; color: #60C898; background: rgba(27,107,74,0.1); }
+    [data-theme="dark"] .vibe-tag[data-v="cowards"]    { border-color: #7A2A18; color: #E08070; background: rgba(122,42,24,0.1); }
+    [data-theme="dark"] .vibe-tag[data-v="villain"]    { border-color: #6B2048; color: #D880A8; background: rgba(107,32,72,0.1); }
+    [data-theme="dark"] .vibe-tag[data-v="chaotic"].on { background: rgba(74,32,128,0.28); }
+    [data-theme="dark"] .vibe-tag[data-v="wise"].on    { background: rgba(27,107,74,0.28); }
+    [data-theme="dark"] .vibe-tag[data-v="cowards"].on { background: rgba(122,42,24,0.28); }
+    [data-theme="dark"] .vibe-tag[data-v="villain"].on { background: rgba(107,32,72,0.28); }
+
+    /* ── RIGHT COL ── */
+    .panel { display: none; }
+    .panel.on { display: flex; flex-direction: column; }
+    .panel-label { font-family: 'Lato', sans-serif; font-weight: 700; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px; }
+
+    /* ── INPUTS ── */
+    .q-input {
+      width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 2px;
+      padding: 12px 14px; color: var(--text-primary); font-family: 'Lato', sans-serif; font-size: 14px;
+      outline: none; transition: border-color 0.2s; margin-bottom: 14px;
+    }
+    .q-input:focus { border-color: var(--gold); }
+    .q-input::placeholder { color: var(--text-muted); }
+
+    .yesno-divider {
+      display: flex; align-items: center; gap: 12px;
+      margin: 14px 0 10px; width: 100%;
+    }
+    .yesno-divider-line {
+      flex: 1; height: 1px; background: var(--border); opacity: 0.6;
+    }
+    .yesno-divider-text {
+      font-family: 'Lato', sans-serif; font-size: 10px; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted);
+    }
+    .yesno-hint {
+      font-family: 'Instrument Serif', serif; font-style: italic;
+      font-size: 13px; color: var(--text-muted); margin-bottom: 16px;
+    }
+    [data-theme="dark"] .yesno-hint { color: #8A68A8; }
+
+    /* ── SPIN: oracle asks you ── */
+    .oracle-asks-eyebrow {
+      font-family: 'Lato', sans-serif; font-weight: 700;
+      font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--text-muted); margin-bottom: 14px;
+    }
+    .oracle-question {
+      font-family: 'Instrument Serif', serif; font-style: italic;
+      font-size: 22px; color: var(--text-primary); line-height: 1.45;
+      margin-bottom: 22px;
+    }
+    .answer-textarea {
+      width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 2px;
+      padding: 13px 15px; color: var(--text-primary);
+      font-family: 'Instrument Serif', serif; font-style: italic; font-size: 15px;
+      outline: none; resize: none; transition: border-color 0.2s; margin-bottom: 14px; line-height: 1.5;
+    }
+    .answer-textarea:focus { border-color: var(--gold); }
+    .answer-textarea::placeholder { color: var(--text-muted); font-style: italic; }
+    .receive-btn {
+      width: 100%; max-width: 380px; align-self: center;
+      border-radius: 2px; border: 1px solid var(--gold);
+      color: var(--gold); background: transparent;
+      font-family: 'Lato', sans-serif; font-weight: 700;
+      font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
+      padding: 13px 10px; transition: background 0.2s, color 0.2s;
+    }
+    .receive-btn:hover:not(:disabled) { background: rgba(184,150,10,0.1); }
+    [data-theme="dark"] .receive-btn:hover:not(:disabled) { background: rgba(200,168,48,0.1); }
+    .receive-btn:disabled { opacity: 0.5; }
+    .skip-link {
+      font-family: 'Instrument Serif', serif; font-style: italic;
+      font-size: 12px; color: var(--text-muted); text-align: center;
+      background: none; border: none; align-self: center;
+      text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 3px;
+      transition: color 0.2s; margin-top: 8px;
+    }
+    .skip-link:hover { color: var(--gold); }
+
+    /* reading phrases */
+    .reading-eyebrow {
+      font-family: 'Lato', sans-serif; font-weight: 700;
+      font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--text-muted); margin-bottom: 18px;
+    }
+    .reading-text {
+      font-family: 'Instrument Serif', serif; font-style: italic;
+      font-size: 18px; color: var(--text-muted); line-height: 1.6;
+      min-height: 60px; transition: opacity 0.4s;
+    }
+    .reading-dots { margin-top: 24px; display: flex; gap: 6px; }
+    .reading-dots span {
+      display: inline-block; font-size: 20px; color: var(--gold);
+      animation: dot-pulse 1.2s ease-in-out infinite;
+    }
+    .reading-dots span:nth-child(2) { animation-delay: 0.2s; }
+    .reading-dots span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes dot-pulse {
+      0%,100% { opacity: 0.2; transform: translateY(0); }
+      50%      { opacity: 1;   transform: translateY(-5px); }
+    }
+
+    /* spin sub-stages */
+    .spin-stage { display: none; flex-direction: column; }
+    .spin-stage.on { display: flex; }
+
+    .pickone-fate {
+      margin-bottom: 16px;
+      padding: 10px 14px;
+      border-left: 2px solid var(--gold);
+      background: var(--surface);
+    }
+    .pickone-fate-text {
+      font-family: 'Instrument Serif', serif; font-style: italic;
+      font-size: 14px; color: var(--text-muted);
+    }
+
+    /* color-matched option tags */
+    .option-tag { display: flex; align-items: center; gap: 6px; border-radius: 2px; padding: 5px 10px; font-family: 'Lato', sans-serif; font-size: 12px; font-weight: 700; border: 1px solid; }
+    .option-tag-remove { font-size: 14px; line-height: 1; background: none; border: none; padding: 0; transition: opacity 0.15s; font-weight: 400; opacity: 0.6; }
+    .option-tag-remove:hover { opacity: 1; }
+
+    /* ── PICK ONE: tag builder ── */
+    .options-builder { width: 100%; margin-bottom: 8px; }
+    .option-input-row { display: flex; gap: 8px; margin-bottom: 10px; }
+    .option-input {
+      flex: 1; background: var(--surface); border: 1px solid var(--border); border-radius: 2px;
+      padding: 10px 13px; color: var(--text-primary); font-family: 'Lato', sans-serif; font-size: 13px;
+      outline: none; transition: border-color 0.2s;
+    }
+    .option-input:focus { border-color: var(--gold); }
+    .option-input::placeholder { color: var(--text-muted); }
+    .option-add-btn {
+      border: 1px solid var(--gold); border-radius: 2px; background: transparent; color: var(--gold);
+      font-family: 'Lato', sans-serif; font-weight: 700; font-size: 16px; padding: 0 14px; transition: background 0.2s;
+    }
+    .option-add-btn:hover { background: rgba(184,150,10,0.1); }
+    [data-theme="dark"] .option-add-btn:hover { background: rgba(200,168,48,0.1); }
+    .option-tags { display: flex; flex-wrap: wrap; gap: 7px; min-height: 32px; margin-bottom: 10px; }
+    .option-tag {
+      display: flex; align-items: center; gap: 6px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 2px;
+      padding: 5px 10px; font-family: 'Lato', sans-serif; font-size: 12px; font-weight: 700; color: var(--text-primary);
+    }
+    .option-tag-remove { color: var(--text-muted); font-size: 14px; line-height: 1; background: none; border: none; padding: 0; transition: color 0.15s; font-weight: 400; }
+    .option-tag-remove:hover { color: var(--text-primary); }
+    .helper { font-family: 'Instrument Serif', serif; font-style: italic; font-size: 13px; color: var(--text-muted); margin-bottom: 16px; }
+
+    /* ── RESULT OVERLAY ── */
+    .result-overlay {
+      position: fixed; inset: 0; z-index: 1000; background: var(--bg);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none; transition: opacity 0.25s ease;
+    }
+    .result-overlay.visible { opacity: 1; pointer-events: all; }
+    .result-overlay-inner { text-align: center; padding: 40px; max-width: 600px; }
+    .r-eyebrow-overlay {
+      font-family: 'Lato', sans-serif; font-weight: 700; font-size: 9px; letter-spacing: 0.24em; text-transform: uppercase;
+      color: var(--text-muted); margin-bottom: 20px;
+      opacity: 0; transform: translateY(8px); transition: opacity 0.3s ease 0.1s, transform 0.3s ease 0.1s;
+    }
+    .result-overlay.visible .r-eyebrow-overlay { opacity: 1; transform: translateY(0); }
+    .r-answer-overlay {
+      font-family: 'Syne', sans-serif; font-weight: 800; font-size: 72px; color: var(--gold);
+      letter-spacing: -0.03em; line-height: 1;
+      opacity: 0; transform: scale(0.85);
+      transition: opacity 0.4s ease 0.2s, transform 0.4s cubic-bezier(0.34,1.56,0.64,1) 0.2s;
+    }
+    .result-overlay.visible .r-answer-overlay { opacity: 1; transform: scale(1); }
+    .r-oneliner-overlay {
+      font-family: 'Instrument Serif', serif; font-style: italic; font-size: 18px; color: var(--text-muted); margin-top: 18px;
+      opacity: 0; transform: translateY(6px); transition: opacity 0.35s ease 0.55s, transform 0.35s ease 0.55s;
+    }
+    .result-overlay.visible .r-oneliner-overlay { opacity: 1; transform: translateY(0); }
+    .overlay-corner { position: absolute; width: 24px; height: 24px; }
+    .overlay-corner.tl { top: 28px; left: 28px; border-top: 1px solid var(--gold); border-left: 1px solid var(--gold); }
+    .overlay-corner.br { bottom: 28px; right: 28px; border-bottom: 1px solid var(--gold); border-right: 1px solid var(--gold); }
+    .overlay-dismiss {
+      margin-top: 40px; font-family: 'Lato', sans-serif; font-weight: 700; font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--text-muted); background: transparent; border: 1px solid var(--border-sub); border-radius: 2px; padding: 8px 20px;
+      opacity: 0; transition: opacity 0.3s ease 0.8s, color 0.2s, border-color 0.2s;
+    }
+    .result-overlay.visible .overlay-dismiss { opacity: 1; }
+    .overlay-dismiss:hover { color: var(--gold); border-color: var(--gold); }
+
+    /* ── LAST READING ── */
+    .last-reading {
+      margin-top: 20px; padding: 14px 16px; border: 1px solid var(--border); border-radius: 4px;
+      background: var(--surface); position: relative;
+      opacity: 0; transform: translateY(4px); transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    .last-reading.show { opacity: 1; transform: translateY(0); }
+    .last-reading::before { content: ''; position: absolute; top: 8px; left: 8px; width: 10px; height: 10px; border-top: 1px solid var(--gold); border-left: 1px solid var(--gold); }
+    .last-reading::after  { content: ''; position: absolute; bottom: 8px; right: 8px; width: 10px; height: 10px; border-bottom: 1px solid var(--gold); border-right: 1px solid var(--gold); }
+    .last-reading-label { font-family: 'Lato', sans-serif; font-weight: 700; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px; }
+    .last-reading-answer { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 22px; color: var(--gold); letter-spacing: -0.02em; line-height: 1.1; }
+    .last-reading-line { font-family: 'Instrument Serif', serif; font-style: italic; font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+
+    /* ── CUSTOM TOAST ── */
+    .oracle-toast {
+      position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%) translateY(12px);
+      background: var(--surface); border: 1px solid var(--gold);
+      border-radius: 4px; padding: 14px 28px;
+      font-family: 'Instrument Serif', serif; font-style: italic;
+      font-size: 15px; color: var(--text-primary);
+      z-index: 5000; opacity: 0; pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      white-space: nowrap; text-align: center;
+    }
+    .oracle-toast::before {
+      content: ''; position: absolute; top: 7px; left: 7px;
+      width: 8px; height: 8px;
+      border-top: 1px solid var(--gold); border-left: 1px solid var(--gold);
+    }
+    .oracle-toast::after {
+      content: ''; position: absolute; bottom: 7px; right: 7px;
+      width: 8px; height: 8px;
+      border-bottom: 1px solid var(--gold); border-right: 1px solid var(--gold);
+    }
+    .oracle-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ── WHEEL IDLE ROTATION ── */
+    @keyframes wheel-idle {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    #wheel-svg.idle { animation: wheel-idle 18s linear infinite; }
+    #wheel-svg.idle-paused { animation-play-state: paused; }
+    @keyframes needle-glow-pulse {
+      0%,100% { filter: drop-shadow(0 0 6px rgba(200,168,48,0.6)) drop-shadow(0 0 12px rgba(200,168,48,0.3)); }
+      50%      { filter: drop-shadow(0 0 14px rgba(200,168,48,1)) drop-shadow(0 0 28px rgba(200,168,48,0.7)); }
+    }
+    .needle.spinning { animation: needle-glow-pulse 0.4s ease-in-out infinite; }
+
+    .comet-ring {
+      position: absolute; border-radius: 50%; pointer-events: none; z-index: 12;
+      top: 50%; left: 50%; transform: translate(-50%, -50%);
+    }
+
+    /* ── LANDING EFFECTS ── */
+    @keyframes ripple-out {
+      0%   { width: 0;    height: 0;    opacity: 0.85; margin-left: 0;    margin-top: 0; }
+      100% { width: 260px; height: 260px; opacity: 0;   margin-left: -130px; margin-top: -130px; }
+    }
+    @keyframes particle-fly {
+      0%   { transform: translate(-50%, -50%) translate(0, 0) scale(1); opacity: 1; }
+      60%  { opacity: 0.8; }
+      100% { transform: translate(-50%, -50%) translate(var(--tx), var(--ty)) scale(0.3); opacity: 0; }
+    }
+
+    .oracle-eye-input {
+      max-width: 420px; width: 100%; margin-top: 16px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 2px;
+      padding: 13px 16px; color: var(--text-primary);
+      font-family: 'Instrument Serif', serif; font-style: italic; font-size: 15px;
+      outline: none; transition: border-color 0.2s; text-align: center;
+    }
+    .oracle-eye-input:focus { border-color: var(--gold); }
+    .oracle-eye-input::placeholder { color: var(--text-muted); }
+
+    /* ── ORACLE MODE: full width centered like coin ── */
+    body.mode-oracle .main { grid-template-columns: 1fr; }
+    body.mode-oracle .left-col {
+      border-right: none;
+      align-items: center; justify-content: center;
+      min-height: calc(100vh - 120px);
+      padding: 40px;
+    }
+    body.mode-oracle .right-col { display: none; }
+    body.mode-oracle .eye-section {
+      align-items: center; justify-content: center;
+      width: 100%;
+    }
+
+    .eye-above-label {
+      text-align: center; margin-bottom: 36px;
+    }
+    .oracle-question-above {
+      font-family: 'Instrument Serif', serif; font-style: italic;
+      font-size: 22px; color: var(--text-primary); line-height: 1.4;
+      margin-top: 8px;
+    }
+
+    /* ── COIN MODE: full width centered ── */
+    body.mode-coin .main { grid-template-columns: 1fr; }
+    body.mode-coin .left-col {
+      border-right: none;
+      align-items: center; justify-content: center;
+      min-height: calc(100vh - 120px);
+      padding: 40px;
+    }
+    body.mode-coin .right-col { display: none; }
+    body.mode-coin .coin-wrap { margin-bottom: 0; }
+
+    /* ── COIN wrap ── */
+    .coin-result-area {
+      display: flex; flex-direction: column; align-items: center;
+      justify-content: center; width: 100%; min-height: 60vh;
+    }
+
+    /* ── MOBILE ── */
+    @media (max-width: 860px) {
+      .main { grid-template-columns: 1fr; }
+      .left-col { border-right: none; border-bottom: 1px solid var(--border); padding: 28px 24px; }
+      .right-col { padding: 28px 24px; justify-content: flex-start; }
+      .r-answer-overlay { font-size: 52px; }
+      .r-oneliner-overlay { font-size: 16px; }
+    }
+    @media (max-width: 480px) {
+      .topbar { padding: 14px 18px; }
+      .nav { padding: 10px 18px; }
+      .left-col, .right-col { padding: 22px 18px; }
+      .r-answer-overlay { font-size: 40px; }
+      .nav-tab { font-size: 10px; padding: 8px 16px; }
+      .oracle-question { font-size: 18px; }
+    }
+  </style>
+<style id="custom-cursor" type="text/css">body button, body [type='button'], body input[type='reset'], body input[type='submit'], body [role="button"], ::-webkit-search-cancel-button, ::-webkit-search-decoration, ::-webkit-scrollbar-button, ::-webkit-file-upload-button, [role^=button], .cc_pointer, [type="search"]::-webkit-search-cancel-button, a, select, [type="search"]::-webkit-search-decoration, .paper-button, .ytp-progress-bar-container, input[type=submit], :link, :visited, a > *, img,  ::-webkit-scrollbar-button, .ogdlpmhglpejoiomcodnpjnfgcpmgale_pointer, ::-webkit-file-upload-button, .ytp-volume-panel, #myogdlpmhglpejoiomcodnpjnfgcpmgale .icon, body .custom-cursor-on-hover {cursor: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABYAAAAWCAYAAADEtGw7AAADbElEQVR4AYyVTUhUURTHz33OqJnj6DiUHxUYuQiCylyUoNQ6SlooraqNm0Ba2CKoxRS1atFG2gRDCyPBhUREW0WFEA1bmBAIGolfMX7k2Dg68/qdy/ggeTM1vP+79577v/977jnnznMk93Nd18zPz59cWlp6uLCwcJ1xUW5KVlZWysfHx++MjIzcGxsbO7JvL9R6wouLi4cCgcDTbDb7mAVxxM7QChuY3d3da1VVVb30n+/t7d2lNTpXCJ5wUVFRyBhzFrJDG8lkMj30VUBx8zA/x3GCzF0ZGBjw1sHxfTwCi/Toh2CpkMGrqxMTE4Hp6ekAtktA2FybcEdHh7YF4Qknk0m03F3YLhA8C9fU1Bytrq6uox9RGwRtUnisbUF4wsQ3DTMB7IOYtlG8PK4dYi+ER7vf8dhuroN88IQJxW/EFveJeGewhUhWFLuk02lNpOIbnP8XHh0d3UFsFhFvEf2AArtJpVLoyR6bfcHmcdToB89jjpeFMIkIjX00iVFCENJRTjiB8JyO/wVPGKL2fxJTKS0tlYqKCikrK3uL0CvmTDAYpJEkoUmxuW6q47xQMY2b4YK0l5eXv4xEIqayslIoW1NSUqIlqBxrC4VCx1CKcwPP0xYUd9jdWV5e7sS7fhaeIn5ma2tLr7EkEgndFA2xNRyNRoNsfgHOe8SbWGvspM/LmZubO8FxHyEa4JhGxVQ4V1p/LdEwUddaLTWIPmAyvzDHPQfpNOVkNjc3BXH4+Z/i4mINk4anfWhoyF4cP7aDF2fx1pB9W6t+pIM2TS7hCJDQ8zjl67XGeIdQCDfPrl9fX/f1GgHZP5H2FTiTZgO77uBLhT9tbGwk19bWBKLE43GZnZ09yLNJ7OvrExItuf+VZfIwCdH3sjgU/pQSEHXV8+7ubmlsbIQvVkw9U+hcV1eXhMNh2d7ezjJ+PTw8vG2JPi+noaFhHft9MAWEuAmLrOjg4KD09/fLzMyMTtk/IapGb+gHctMbi8W0b+cOvjS7Ultb+xmv2pl8AzLABcJXQ+rr60UrgXC5fLZ+UT0xav5WS0vLgnLywQqTALeuru4Hf0S3IV4GL7B9bG1tHW5qahpC6N3q6mqMUryI7Vlzc/MGnIKPFVYGQm5nZ2eGDUZBD6e4wXevnaPrSTra2tqegK/w8h5fdfbxBwAA//+9TWYFAAAABklEQVQDAIr6m4Id1nrqAAAAAElFTkSuQmCC") 4 0, pointer !important;} html,body,body select,body .custom-cursor-default-hover {cursor: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABYAAAAWCAYAAADEtGw7AAACvElEQVR4AayUS2tTQRTH59ymTVPapLdJIHURUQqmYEFxZSwxiXZht25UBJfu9AO4SXAlfggLomJRBFHEhZh3FxIIupIs3OQhSB4khrxz/Z+hCdY8rk17mXPnzsyZ35z7PzOjZDKZc6lU6kMkEnkaj8dPappG4hgexWAw3LHZbFvLy8s3ut3uTjKZtB4HXAHEouCxWq0Gi8VyuV6vRxOJxGn0Hylyhf96bm5OmM1mYbfbCZGf6fV6O7FY7BSPTWsSbDKZxMLCguAFVlZWCPBLAO5Fo9GpI5dgQAaFiISqqqSqqh2du4BvTCPLEBgwAcklHLpfQPsTdszZw8JHggETRCSQTAFpbNg5LwG/eBj4WHAfDkkEInfhL15BFncgEJg4h+ex6ToRkVhaWiLAHYA/93q9V/4Hrgvm1YmkLITt6JydnX3i9/u39GSRYDjxfNGvZeOfFxGJxcVFTuoJDD0Lh8NX4U/4HlkkuFariXK5LDqdzkinfieRhBMeFbLcDQaDk8FYWUK57kP6NU6hHMM90oTVKpXKb/hVMP4dNrbIiPkXkRwxMzMz5NhutwVuQC2bzb7I5XK3S6XSLYCvY5HHSGJvaMJ+B19CxmazKXD5CI5uv39QGY1GgYSJVqt1Htfr+83NzXcej+ezz+crD5xGfHDEXQZXq1UeRjBaBh9Z2KDwdoOmGy6X6xp3QmON60mmwKkNB3bUEHFufn7ejfYujPtQCcGXFGTiRN0PhUJG2anz4og/Av4DfknUN3GEM9DvLdoNmCw40nzzYZjWEfm67NR5KQ6H4w0S5MGs7dXV1ThqrdFo7EGTr3/PRZubJixq5g89k1I4nc4coL8AlVleW1trAfQA0jSgv1YsFntI7k+Mv4ZU3/SgPM5ScH3AANDS6XS4UCg8zOfzX7DFHmGRbRyie263u3jAeUzjDwAAAP//CPPYbwAAAAZJREFUAwBYhCXoGMVF0gAAAABJRU5ErkJggg==") 1 0, auto !important;}</style></head>
+<body class="mode-oracle">
+
+<div id="cursor" class="" style="left: 1098px; top: 494px;"><span id="cursor-star">✦</span></div>
+<div class="oracle-toast" id="oracle-toast"></div>
+
+<!-- OVERLAY -->
+<div class="result-overlay" id="result-overlay" role="dialog" aria-modal="true">
+  <div class="overlay-corner tl"></div>
+  <div class="overlay-corner br"></div>
+  <div class="result-overlay-inner">
+    <div class="r-eyebrow-overlay">✦ the oracle has spoken ✦</div>
+    <div class="r-answer-overlay" id="overlay-answer"></div>
+    <div class="r-oneliner-overlay" id="overlay-oneliner"></div>
+    <button class="overlay-dismiss" id="overlay-dismiss">tap to continue</button>
+  </div>
+</div>
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <div>
+    <div class="wordmark-title">The <span>Oracle</span></div>
+    <div class="wordmark-sub">ask. spin. obey.</div>
+  </div>
+  <button class="theme-btn" id="theme-btn">☀ light</button>
+</header>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <button class="nav-tab on" data-mode="spin">The Oracle</button>
+    <button class="nav-tab" data-mode="pickone">Pick One</button>
+    <button class="nav-tab" data-mode="coin">Coin Flip</button>
+  </div>
+</nav>
+
+<div class="main">
+
+  <!-- LEFT COL -->
+  <div class="left-col">
+    <div class="left-top-label" id="left-label">the oracle</div>
+
+    <!-- ORACLE EYE (spin mode) -->
+    <div class="eye-section active" id="eye-section" style="display: flex;">
+      <div class="eye-above-label" id="eye-above-label">
+        <div class="oracle-asks-eyebrow" style="text-align:center;">✦ the oracle asks</div>
+        <div class="oracle-question-above" id="oracle-question-above">what do you seek an answer to?</div>
+      </div>
+      <div class="eye-container" id="eye-container">
+        <div class="eye-glow-ring"></div>
+        <div class="eye-glow-ring-2"></div>
+        <div class="eye-outer" id="eye-outer" style="width: 380px; height: 380px; background: radial-gradient(circle at 38% 32%, rgb(42, 24, 64) 0%, rgb(24, 16, 42) 55%, rgb(14, 8, 22) 100%); box-shadow: 0 0 0 8px var(--bg), 0 0 0 9px var(--border), 0 0 40px rgba(184,150,10,0.18);">
+          <!-- SVG rune ring -->
+          <svg class="eye-runes" id="eye-runes-svg" viewBox="0 0 380 380" style="position:absolute;inset:0;width:100%;height:100%;">
+      <circle cx="190" cy="190" r="184" fill="none" stroke="rgba(184,150,10,0.1)" stroke-width="1" stroke-dasharray="3 9"></circle>
+      <g fill="rgba(184,150,10,0.38)" font-family="serif" text-anchor="middle" dominant-baseline="middle">
+        <text transform="rotate(0,190,190) translate(190,15)" font-size="13">✦</text><text transform="rotate(30,190,190) translate(190,15)" font-size="8">◆</text><text transform="rotate(60,190,190) translate(190,15)" font-size="13">✦</text><text transform="rotate(90,190,190) translate(190,15)" font-size="8">◆</text><text transform="rotate(120,190,190) translate(190,15)" font-size="13">✦</text><text transform="rotate(150,190,190) translate(190,15)" font-size="8">◆</text><text transform="rotate(180,190,190) translate(190,15)" font-size="13">✦</text><text transform="rotate(210,190,190) translate(190,15)" font-size="8">◆</text><text transform="rotate(240,190,190) translate(190,15)" font-size="13">✦</text><text transform="rotate(270,190,190) translate(190,15)" font-size="8">◆</text><text transform="rotate(300,190,190) translate(190,15)" font-size="13">✦</text><text transform="rotate(330,190,190) translate(190,15)" font-size="8">◆</text>
+      </g></svg>
+          <div class="eye-shine"></div>
+          <div class="eye-iris" id="eye-iris" style="width: 156px; height: 156px; background: radial-gradient(circle at 35% 30%, rgb(90, 58, 8) 0%, rgb(58, 24, 104) 42%, rgb(14, 8, 22) 100%); box-shadow: rgba(74, 32, 128, 0.5) 0px 0px 24px, rgba(0, 0, 0, 0.5) 0px 0px 20px inset;">
+            <div class="eye-pupil" id="eye-pupil" style="width: 59px; height: 59px; background: radial-gradient(circle at 38% 35%, rgb(26, 8, 48) 0%, rgb(8, 4, 14) 100%);">
+              <span class="eye-star" id="eye-star">✦</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="eye-status" id="eye-status" style="opacity: 1;">it sees. it knows. it judges.</div>
+      <div class="last-reading" id="lr-spin-eye" style="max-width:420px;width:100%;margin-top:20px;">
+        <div class="last-reading-label">✦ last reading</div>
+        <div class="last-reading-answer" id="lra-spin-eye"></div>
+        <div class="last-reading-line" id="lrl-spin-eye"></div>
+      </div>
+      <input class="oracle-eye-input" id="oracle-eye-input" type="text" placeholder="your question...">
+    </div>
+
+    <!-- WHEEL (yesno + pickone) -->
+    <div class="wheel-wrap" id="wheel-section" style="display: none;">
+      <div class="needle"></div>
+      <div class="wheel-container" id="wheel-container">
+        <div class="wheel-glow-ring"></div>
+        <div class="wheel-glow-ring-2"></div>
+        <svg id="wheel-svg" viewBox="0 0 220 220" width="400" height="400" style="transform: rotate(124.783deg);"><defs><radialgradient id="wg0" cx="61.3%" cy="34.4%" r="80%"><stop offset="0%" stop-color="#6B44A8"></stop><stop offset="100%" stop-color="#4A2080"></stop></radialgradient><radialgradient id="wg1" cx="68.3%" cy="55.9%" r="80%"><stop offset="0%" stop-color="#2A8A5A"></stop><stop offset="100%" stop-color="#1B6B4A"></stop></radialgradient><radialgradient id="wg2" cx="50.0%" cy="69.2%" r="80%"><stop offset="0%" stop-color="#A04030"></stop><stop offset="100%" stop-color="#7A2A18"></stop></radialgradient><radialgradient id="wg3" cx="31.7%" cy="55.9%" r="80%"><stop offset="0%" stop-color="#A08828"></stop><stop offset="100%" stop-color="#7A6210"></stop></radialgradient><radialgradient id="wg4" cx="38.7%" cy="34.4%" r="80%"><stop offset="0%" stop-color="#903060"></stop><stop offset="100%" stop-color="#6B2048"></stop></radialgradient></defs><path d="M110,110 L110,16 A94,94 0 0 1 199.39931253174444,80.95240252875494 Z" fill="url(#wg0)"></path><line x1="110" y1="110" x2="110" y2="16" stroke="rgba(255,255,255,0.15)" stroke-width="1.2"></line><path d="M110,110 L199.39931253174444,80.95240252875494 A94,94 0 0 1 165.25181371549246,186.04759747124507 Z" fill="url(#wg1)"></path><line x1="110" y1="110" x2="199.39931253174444" y2="80.95240252875494" stroke="rgba(255,255,255,0.15)" stroke-width="1.2"></line><path d="M110,110 L165.25181371549246,186.04759747124507 A94,94 0 0 1 54.74818628450753,186.04759747124507 Z" fill="url(#wg2)"></path><line x1="110" y1="110" x2="165.25181371549246" y2="186.04759747124507" stroke="rgba(255,255,255,0.15)" stroke-width="1.2"></line><path d="M110,110 L54.74818628450753,186.04759747124507 A94,94 0 0 1 20.600687468255572,80.95240252875492 Z" fill="url(#wg3)"></path><line x1="110" y1="110" x2="54.74818628450753" y2="186.04759747124507" stroke="rgba(255,255,255,0.15)" stroke-width="1.2"></line><path d="M110,110 L20.600687468255572,80.95240252875492 A94,94 0 0 1 109.99999999999999,16 Z" fill="url(#wg4)"></path><line x1="110" y1="110" x2="20.600687468255572" y2="80.95240252875492" stroke="rgba(255,255,255,0.15)" stroke-width="1.2"></line><circle cx="110" cy="110" r="106" fill="none" stroke="var(--gold)" stroke-width="2"></circle><circle cx="110" cy="110" r="99" fill="none" stroke="var(--gold)" stroke-width="0.5" opacity="0.4"></circle><circle cx="110" cy="110" r="102" fill="none" stroke="var(--gold)" stroke-width="0.5" opacity="0.25" stroke-dasharray="3 7"></circle><line x1="110" y1="5" x2="110" y2="14" stroke="var(--gold)" stroke-width="1.2" opacity="0.7"></line><line x1="162.5" y1="19.067332602633954" x2="160" y2="23.397459621556138" stroke="var(--gold)" stroke-width="0.7" opacity="0.4"></line><line x1="200.93266739736606" y1="57.50000000000001" x2="196.60254037844388" y2="60.00000000000001" stroke="var(--gold)" stroke-width="0.7" opacity="0.4"></line><line x1="215" y1="110" x2="206" y2="110" stroke="var(--gold)" stroke-width="1.2" opacity="0.7"></line><line x1="200.93266739736606" y1="162.5" x2="196.60254037844388" y2="160" stroke="var(--gold)" stroke-width="0.7" opacity="0.4"></line><line x1="162.5" y1="200.93266739736606" x2="160" y2="196.60254037844385" stroke="var(--gold)" stroke-width="0.7" opacity="0.4"></line><line x1="110" y1="215" x2="110" y2="206" stroke="var(--gold)" stroke-width="1.2" opacity="0.7"></line><line x1="57.50000000000002" y1="200.93266739736606" x2="60.00000000000002" y2="196.60254037844388" stroke="var(--gold)" stroke-width="0.7" opacity="0.4"></line><line x1="19.06733260263394" y1="162.5" x2="23.397459621556123" y2="160" stroke="var(--gold)" stroke-width="0.7" opacity="0.4"></line><line x1="5" y1="110.00000000000001" x2="14" y2="110.00000000000001" stroke="var(--gold)" stroke-width="1.2" opacity="0.7"></line><line x1="19.067332602633954" y1="57.499999999999986" x2="23.397459621556138" y2="59.999999999999986" stroke="var(--gold)" stroke-width="0.7" opacity="0.4"></line><line x1="57.49999999999995" y1="19.067332602633968" x2="59.99999999999996" y2="23.397459621556166" stroke="var(--gold)" stroke-width="0.7" opacity="0.4"></line><line x1="128.2330586550277" y1="6.595185933718156" x2="127.7121141220269" y2="9.549609192754787" stroke="var(--gold)" stroke-width="0.5" opacity="0.25"></line><line x1="145.91211504919522" y1="11.332274817479629" x2="144.8860546192182" y2="14.151352679837345" stroke="var(--gold)" stroke-width="0.5" opacity="0.25"></line><line x1="177.49269901708664" y1="29.565333472507305" x2="175.56433618802703" y2="31.86346680186425" stroke="var(--gold)" stroke-width="0.5" opacity="0.25"></line><line x1="190.4346665274927" y1="42.50730098291338" x2="188.13653319813574" y2="44.435663811973" stroke="var(--gold)" stroke-width="0.5" opacity="0.25"></line><line x1="208.66772518252037" y1="74.08788495080478" x2="205.84864732016266" y2="75.11394538078179" stroke="var(--gold)" stroke-width="0.5" opacity="0.25"></line><line x1="213.40481406628186" y1="91.76694134497231" x2="210.4503908072452" y2="92.28788587797311" stroke="var(--gold)" stroke-width="0.5" opacity="0.25"></line><line x1="213.40481406628186" y1="128.2330586550277" x2="210.4503908072452" y2="127.71211412202689" stroke="var(--gold)" stroke-width="0.5" opacity="0.25"></line><line x1="208.66772518252037" y1="145.91211504919522" x2="205.84864732016266" y2="144.8860546192182" stroke="var(--gold)" stroke-width="0.5" opacity="0.25"></line><line x1="190.4346665274927" y1="177.49269901708664" x2="188.13653319813574" y2="175.564336188027" stroke="var(--gold)" stroke-width="0.5" opacity="0.25"></line><line x1="177.49269901708664" y1="190.4346665274927" x2="175.56433618802703" y2="188.13653319813574" stroke="var(--gold)" stroke-width="0.5" opacity="0.25"></line><line x1="145.91211504919522" y1="208.66772518252037" x2="144.8860546192182" y2="205.84864732016266" stroke="var(--gold)" stroke-width="0.5" opacity="0.25"></line><line x1="128.2330586550277" y1="213.40481406628186" x2="127.7121141220269" y2="210.4503908072452" stroke="var(--gold)" stroke-width="0.5" opacity="0.25"></line><line x1="91.76694134497231" y1="213.40481406628186" x2="92.28788587797311" y2="210.4503908072452" stroke="var(--gold)" stroke-width="0.5" opacity="0.25"></line><line x1="74.08788495080478" y1="208.66772518252037" x2="75.11394538078179" y2="205.84864732016266" stroke="var(--gold)" stroke-width="0.5" opacity="0.25"></line><line x1="42.507300982913364" y1="190.4346665274927" x2="44.43566381197299" y2="188.13653319813574" stroke="var(--gold)" stroke-width="0.5" opacity="0.25"></line><line x1="29.56533347250732" y1="177.49269901708664" x2="31.86346680186425" y2="175.56433618802703" stroke="var(--gold)" stroke-width="0.5" opacity="0.25"></line><line x1="11.332274817479629" y1="145.91211504919522" x2="14.151352679837345" y2="144.8860546192182" stroke="var(--gold)" stroke-width="0.5" opacity="0.25"></line><line x1="6.595185933718156" y1="128.2330586550277" x2="9.549609192754787" y2="127.71211412202689" stroke="var(--gold)" stroke-width="0.5" opacity="0.25"></line><line x1="6.595185933718156" y1="91.76694134497231" x2="9.549609192754787" y2="92.2878858779731" stroke="var(--gold)" stroke-width="0.5" opacity="0.25"></line><line x1="11.332274817479615" y1="74.08788495080479" x2="14.151352679837345" y2="75.1139453807818" stroke="var(--gold)" stroke-width="0.5" opacity="0.25"></line><line x1="29.565333472507305" y1="42.50730098291338" x2="31.86346680186425" y2="44.435663811973" stroke="var(--gold)" stroke-width="0.5" opacity="0.25"></line><line x1="42.50730098291335" y1="29.56533347250732" x2="44.43566381197297" y2="31.86346680186425" stroke="var(--gold)" stroke-width="0.5" opacity="0.25"></line><line x1="74.08788495080472" y1="11.332274817479643" x2="75.11394538078173" y2="14.151352679837359" stroke="var(--gold)" stroke-width="0.5" opacity="0.25"></line><line x1="91.76694134497231" y1="6.595185933718156" x2="92.28788587797311" y2="9.549609192754787" stroke="var(--gold)" stroke-width="0.5" opacity="0.25"></line><text x="110" y="18" text-anchor="middle" dominant-baseline="middle" fill="var(--gold)" font-size="7" opacity="0.65" font-family="serif">✦</text><text x="202" y="110" text-anchor="middle" dominant-baseline="middle" fill="var(--gold)" font-size="7" opacity="0.65" font-family="serif">✦</text><text x="110" y="202" text-anchor="middle" dominant-baseline="middle" fill="var(--gold)" font-size="7" opacity="0.65" font-family="serif">✦</text><text x="18" y="110.00000000000001" text-anchor="middle" dominant-baseline="middle" fill="var(--gold)" font-size="7" opacity="0.65" font-family="serif">✦</text><circle cx="110" cy="110" r="20" fill="var(--bg)" stroke="var(--gold)" stroke-width="1.5"></circle><circle cx="110" cy="110" r="15" fill="none" stroke="var(--gold)" stroke-width="0.5" opacity="0.4"></circle><text x="110" y="111" text-anchor="middle" dominant-baseline="middle" fill="var(--gold)" font-size="14">✦</text></svg>
+      </div>
+    </div>
+
+    <!-- COIN -->
+    <div class="coin-wrap" id="coin-section" style="display:none">
+      <div class="coin-glow" style="width: 260px; height: 260px;">
+        <div class="coin-scene" style="width: 260px; height: 260px;">
+          <div id="coin" style="width: 260px; height: 260px;">
+            <div class="coin-face coin-heads">
+              <svg id="coin-heads-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" width="260" height="260">
+                <defs>
+                  <radialgradient id="hbase" cx="42%" cy="35%" r="65%"><stop offset="0%" stop-color="#F0DC80"></stop><stop offset="50%" stop-color="#C8A830"></stop><stop offset="100%" stop-color="#8A6010"></stop></radialgradient>
+                  <radialgradient id="hshine" cx="35%" cy="28%" r="50%"><stop offset="0%" stop-color="#FFEEAA" stop-opacity="0.7"></stop><stop offset="100%" stop-color="#C8A830" stop-opacity="0"></stop></radialgradient>
+                  <radialgradient id="hshad" cx="60%" cy="75%" r="55%"><stop offset="0%" stop-color="#5A3500" stop-opacity="0.35"></stop><stop offset="100%" stop-color="#C8A830" stop-opacity="0"></stop></radialgradient>
+                </defs>
+                <circle cx="100" cy="100" r="100" fill="url(#hbase)"></circle>
+                <circle cx="100" cy="100" r="100" fill="none" stroke="#E8C840" stroke-width="6"></circle>
+                <circle cx="100" cy="100" r="94" fill="none" stroke="#9A7010" stroke-width="2.5"></circle>
+                <circle cx="100" cy="100" r="97" fill="none" stroke="#F5E070" stroke-width="1.5" stroke-dasharray="4.2 3.6" opacity="0.8"></circle>
+                <circle cx="100" cy="100" r="78" fill="none" stroke="#9A7010" stroke-width="1" opacity="0.6"></circle>
+                <circle cx="100" cy="100" r="74" fill="none" stroke="#E8D060" stroke-width="0.5" opacity="0.45"></circle>
+                <circle cx="100" cy="100" r="93" fill="url(#hshine)"></circle>
+                <g opacity="0.25" stroke="#7A5000" stroke-width="0.8"><line x1="100" y1="22" x2="100" y2="14"></line><line x1="100" y1="178" x2="100" y2="186"></line><line x1="22" y1="100" x2="14" y2="100"></line><line x1="178" y1="100" x2="186" y2="100"></line><line x1="154" y1="46" x2="159" y2="41"></line><line x1="46" y1="154" x2="41" y2="159"></line><line x1="46" y1="46" x2="41" y2="41"></line><line x1="154" y1="154" x2="159" y2="159"></line></g>
+                <text x="100" y="84" text-anchor="middle" font-family="serif" font-size="24" fill="#6A4000" opacity="0.85">✦</text>
+                <text x="100" y="116" text-anchor="middle" font-family="&#39;Syne&#39;,Georgia,serif" font-weight="800" font-size="20" fill="#4A2800" letter-spacing="4">HEADS</text>
+                <path id="harc" d="M 46,138 A 62,62 0 0,0 154,138" fill="none"></path>
+                <text font-family="&#39;Lato&#39;,sans-serif" font-weight="700" font-size="8.5" fill="#7A5000" letter-spacing="2.5" opacity="0.65"><textpath href="#harc" startOffset="50%" text-anchor="middle">THE  ORACLE</textpath></text>
+                <circle cx="100" cy="100" r="93" fill="url(#hshad)"></circle>
+              </svg>
+            </div>
+            <div class="coin-face coin-tails">
+              <svg id="coin-tails-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" width="260" height="260">
+                <defs>
+                  <radialgradient id="tbase" cx="58%" cy="35%" r="65%"><stop offset="0%" stop-color="#D0A828"></stop><stop offset="50%" stop-color="#9A7818"></stop><stop offset="100%" stop-color="#5A4008"></stop></radialgradient>
+                  <radialgradient id="tshine" cx="65%" cy="28%" r="50%"><stop offset="0%" stop-color="#E8D060" stop-opacity="0.5"></stop><stop offset="100%" stop-color="#9A7818" stop-opacity="0"></stop></radialgradient>
+                  <radialgradient id="tshad" cx="38%" cy="75%" r="55%"><stop offset="0%" stop-color="#3A2000" stop-opacity="0.4"></stop><stop offset="100%" stop-color="#9A7818" stop-opacity="0"></stop></radialgradient>
+                </defs>
+                <circle cx="100" cy="100" r="100" fill="url(#tbase)"></circle>
+                <circle cx="100" cy="100" r="100" fill="none" stroke="#C8A028" stroke-width="6"></circle>
+                <circle cx="100" cy="100" r="94" fill="none" stroke="#5A3808" stroke-width="2.5"></circle>
+                <circle cx="100" cy="100" r="97" fill="none" stroke="#D8B838" stroke-width="1.5" stroke-dasharray="4.2 3.6" opacity="0.7"></circle>
+                <circle cx="100" cy="100" r="78" fill="none" stroke="#C8A028" stroke-width="1" opacity="0.5"></circle>
+                <circle cx="100" cy="100" r="74" fill="none" stroke="#E0C040" stroke-width="0.5" opacity="0.35"></circle>
+                <circle cx="100" cy="100" r="93" fill="url(#tshine)"></circle>
+                <polygon points="100,48 142,118 58,118" fill="none" stroke="#C8A028" stroke-width="1.6" opacity="0.65"></polygon>
+                <ellipse cx="100" cy="96" rx="11" ry="8" fill="none" stroke="#C8A028" stroke-width="1.3" opacity="0.75"></ellipse>
+                <circle cx="100" cy="96" r="4.5" fill="#C8A028" opacity="0.65"></circle>
+                <circle cx="100" cy="96" r="2" fill="#7A5000" opacity="0.8"></circle>
+                <g opacity="0.3" stroke="#C8A028" stroke-width="0.8"><line x1="100" y1="38" x2="100" y2="28"></line><line x1="107" y1="41" x2="112" y2="33"></line><line x1="93" y1="41" x2="88" y2="33"></line><line x1="113" y1="47" x2="120" y2="41"></line><line x1="87" y1="47" x2="80" y2="41"></line></g>
+                <text x="100" y="148" text-anchor="middle" font-family="&#39;Syne&#39;,Georgia,serif" font-weight="800" font-size="20" fill="#E8D060" letter-spacing="4">TAILS</text>
+                <path id="tarc" d="M 46,72 A 62,62 0 0,1 154,72" fill="none"></path>
+                <text font-family="&#39;Lato&#39;,sans-serif" font-weight="700" font-size="8.5" fill="#C8A028" letter-spacing="2.5" opacity="0.65"><textpath href="#tarc" startOffset="50%" text-anchor="middle">THE  ORACLE</textpath></text>
+                <g fill="#C8A028" opacity="0.35"><circle cx="78" cy="163" r="2.5"></circle><circle cx="100" cy="163" r="2.5"></circle><circle cx="122" cy="163" r="2.5"></circle></g>
+                <circle cx="100" cy="100" r="93" fill="url(#tshad)"></circle>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="coin-tap-hint" id="coin-tap-hint">tap to flip</div>
+      <button class="flip-btn" id="flip-btn" style="display:none">flip</button>
+      <div class="coin-last-reading" id="lr-coin">
+        <div class="last-reading-label">✦ last reading</div>
+        <div class="last-reading-answer" id="lra-coin"></div>
+        <div class="last-reading-line" id="lrl-coin"></div>
+      </div>
+    </div>
+
+    <hr class="div" id="left-divider" style="display: none;">
+    <button class="consult-btn" id="consult-btn" style="display: none;">✦ consult the oracle ✦</button>
+    <div id="vibe-section" style="display:none">
+      <hr class="div">
+      <div class="sec-label">choose your vibe</div>
+      <div class="vibe-tags">
+        <button class="vibe-tag on" data-v="chaotic">chaotic</button>
+        <button class="vibe-tag" data-v="wise">suspiciously wise</button>
+        <button class="vibe-tag" data-v="cowards">for cowards</button>
+        <button class="vibe-tag" data-v="villain">villain arc</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT COL -->
+  <div class="right-col" id="right-col">
+
+    <!-- SPIN -->
+    <div class="panel on" id="panel-spin">
+      <!-- stage 1: oracle asks -->
+      <div class="spin-stage on" id="spin-stage-ask">
+        <textarea class="answer-textarea" id="answer-textarea" rows="4" placeholder="your question (optional)"></textarea>
+        <button class="receive-btn" id="receive-btn">✦ receive your reading ✦</button>
+        <div class="last-reading" id="lr-spin">
+          <div class="last-reading-label">✦ last reading</div>
+          <div class="last-reading-answer" id="lra-spin"></div>
+          <div class="last-reading-line" id="lrl-spin"></div>
+        </div>
+      </div>
+      <!-- stage 2: reading -->
+      <div class="spin-stage" id="spin-stage-reading">
+        <div class="reading-eyebrow">✦ the oracle is reading you</div>
+        <div class="reading-text" id="reading-text"></div>
+        <div class="reading-dots"><span>✦</span><span>✦</span><span>✦</span></div>
+      </div>
+    </div>
+
+    <!-- PICK ONE -->
+    <div class="panel" id="panel-pickone">
+      <div class="panel-label">your options</div>
+      <div class="options-builder">
+        <div class="option-input-row">
+          <input class="option-input" id="option-input" type="text" placeholder="type an option and press + or enter">
+          <button class="option-add-btn" id="option-add-btn">+</button>
+        </div>
+        <div class="option-tags" id="option-tags"></div>
+      </div>
+      <div class="helper" id="pickone-helper"></div>
+      <div class="pickone-fate" id="pickone-fate" style="display:none">
+        <span class="pickone-fate-text" id="pickone-fate-text"></span>
+      </div>
+      <div class="last-reading" id="lr-pickone">
+        <div class="last-reading-label">✦ last reading</div>
+        <div class="last-reading-answer" id="lra-pickone"></div>
+        <div class="last-reading-line" id="lrl-pickone"></div>
+      </div>
+    </div>
+
+    <!-- COIN (content lives in left col in coin mode) -->
+    <div class="panel" id="panel-coin"></div>
+
+  </div>
+</div>
+
+<script>
+(function () {
+
+  // ── TOAST ────────────────────────────────────────────────────────────────
+  let toastTimer;
+  function showToast(msg) {
+    const t = document.getElementById('oracle-toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+  }
+
+  // ── THEME ────────────────────────────────────────────────────────────────
+  const html = document.documentElement;
+  const themeBtn = document.getElementById('theme-btn');
+  function applyTheme(dark) {
+    html.setAttribute('data-theme', dark ? 'dark' : 'light');
+    themeBtn.textContent = dark ? '☀ light' : '☽ dark';
+    localStorage.setItem('oracle-theme', dark ? 'dark' : 'light');
+    sizeEye();
+  }
+  applyTheme(localStorage.getItem('oracle-theme') === 'dark');
+  themeBtn.addEventListener('click', () => applyTheme(html.getAttribute('data-theme') !== 'dark'));
+  document.body.classList.add('mode-oracle'); // spin is default mode
+
+  // ── CURSOR ───────────────────────────────────────────────────────────────
+  const cur = document.getElementById('cursor');
+  document.addEventListener('mousemove', e => { cur.style.left = e.clientX + 'px'; cur.style.top = e.clientY + 'px'; });
+  document.addEventListener('mouseover', e => {
+    const el = e.target;
+    const clickable = el.tagName === 'BUTTON' || el.tagName === 'A' ||
+      el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' ||
+      el.closest('button') || el.closest('#eye-iris') ||
+      el.closest('#eye-pupil') || el.closest('.nav-tab') ||
+      el.closest('#coin') || el.closest('#wheel-svg') ||
+      el.closest('.option-tag-remove') || el.closest('.vibe-tag');
+    cur.classList.toggle('hover', !!clickable);
+  });
+
+  // ── OVERLAY ──────────────────────────────────────────────────────────────
+  const overlay         = document.getElementById('result-overlay');
+  const overlayAnswer   = document.getElementById('overlay-answer');
+  const overlayOneliner = document.getElementById('overlay-oneliner');
+  const overlayDismiss  = document.getElementById('overlay-dismiss');
+
+  function showOverlay(answer, oneliner, onDismiss) {
+    overlayAnswer.textContent   = answer;
+    overlayOneliner.textContent = oneliner || '';
+    overlay.classList.add('visible');
+    document.body.style.overflow = 'hidden';
+    function dismiss() {
+      overlay.classList.remove('visible');
+      document.body.style.overflow = '';
+      overlayDismiss.removeEventListener('click', dismiss);
+      overlay.removeEventListener('click', overlayClick);
+      if (onDismiss) onDismiss();
+    }
+    function overlayClick(e) { if (e.target === overlay || e.target.closest('.result-overlay-inner')) dismiss(); }
+    overlayDismiss.addEventListener('click', dismiss);
+    overlay.addEventListener('click', overlayClick);
+  }
+
+  function showLastReading(lrId, lraId, lrlId, answer, oneliner) {
+    const lr = document.getElementById(lrId);
+    const lra = document.getElementById(lraId);
+    const lrl = document.getElementById(lrlId);
+    lra.textContent = answer;
+    if (lrl) { lrl.textContent = oneliner || ''; lrl.style.display = oneliner ? '' : 'none'; }
+    lr.classList.add('show');
+  }
+
+  // ── ORACLE EYE SIZING ────────────────────────────────────────────────────
+  function sizeEye() {
+    const w   = window.innerWidth;
+    const col = w <= 860 ? w - 48 : Math.floor(w * 0.52) - 60;
+    const sz  = Math.min(Math.max(col, 200), 380);
+    const isDark = html.getAttribute('data-theme') === 'dark';
+
+    const outer = document.getElementById('eye-outer');
+    outer.style.width  = sz + 'px';
+    outer.style.height = sz + 'px';
+    outer.style.background = isDark
+      ? 'radial-gradient(circle at 38% 32%, #2A1840 0%, #18102A 55%, #0E0816 100%)'
+      : 'radial-gradient(circle at 38% 32%, #E8DEC8 0%, #C8BC98 55%, #A89868 100%)';
+    outer.style.boxShadow = `0 0 0 8px var(--bg), 0 0 0 9px var(--border), 0 0 40px rgba(184,150,10,0.18)`;
+
+    const iSz = Math.round(sz * 0.41);
+    const iris = document.getElementById('eye-iris');
+    iris.style.width  = iSz + 'px';
+    iris.style.height = iSz + 'px';
+    iris.style.background = isDark
+      ? 'radial-gradient(circle at 35% 30%, #5A3A08 0%, #3A1868 42%, #0E0816 100%)'
+      : 'radial-gradient(circle at 35% 30%, #6A4A08 0%, #3A1868 42%, #0E0816 100%)';
+    iris.style.boxShadow = '0 0 24px rgba(74,32,128,0.5), inset 0 0 20px rgba(0,0,0,0.5)';
+
+    const pSz = Math.round(iSz * 0.38);
+    const pupil = document.getElementById('eye-pupil');
+    pupil.style.width  = pSz + 'px';
+    pupil.style.height = pSz + 'px';
+    pupil.style.background = 'radial-gradient(circle at 38% 35%, #1A0830 0%, #08040E 100%)';
+
+    // runes svg
+    const rSvg = document.getElementById('eye-runes-svg');
+    rSvg.setAttribute('viewBox', `0 0 ${sz} ${sz}`);
+    const cx = sz / 2, cy = sz / 2, rr = sz / 2 - 6;
+    rSvg.innerHTML = `
+      <circle cx="${cx}" cy="${cy}" r="${rr}" fill="none" stroke="rgba(184,150,10,0.1)" stroke-width="1" stroke-dasharray="3 9"/>
+      <g fill="rgba(184,150,10,0.38)" font-family="serif" text-anchor="middle" dominant-baseline="middle">
+        ${[0,30,60,90,120,150,180,210,240,270,300,330].map((deg,i) => {
+          const sym = i % 2 === 0 ? '✦' : '◆';
+          const fs  = i % 2 === 0 ? Math.round(sz*0.034) : Math.round(sz*0.02);
+          return `<text transform="rotate(${deg},${cx},${cy}) translate(${cx},${Math.round(sz*0.04)})" font-size="${fs}">${sym}</text>`;
+        }).join('')}
+      </g>`;
+
+    // store sizes for reading state
+    outer._iSz = iSz;
+    outer._pSz = pSz;
+  }
+  sizeEye();
+  window.addEventListener('resize', sizeEye);
+
+  // ── EYE STATE ────────────────────────────────────────────────────────────
+  const eyeSection = document.getElementById('eye-section');
+  const eyeStatus  = document.getElementById('eye-status');
+  const iris       = document.getElementById('eye-iris');
+  const pupil      = document.getElementById('eye-pupil');
+  const eyeOuter   = document.getElementById('eye-outer');
+
+  function setEyeStatus(text) {
+    eyeStatus.style.opacity = '0';
+    setTimeout(() => { eyeStatus.textContent = text; eyeStatus.style.opacity = '1'; }, 300);
+  }
+
+  function setEyeReading(on) {
+    if (on) {
+      eyeSection.classList.add('reading');
+      const iSz = eyeOuter._iSz || 110;
+      const pSz = eyeOuter._pSz || 42;
+      iris.style.width   = (iSz * 1.18) + 'px';
+      iris.style.height  = (iSz * 1.18) + 'px';
+      iris.style.boxShadow = '0 0 40px rgba(74,32,128,0.85), inset 0 0 28px rgba(0,0,0,0.6)';
+      pupil.style.width  = (pSz * 1.25) + 'px';
+      pupil.style.height = (pSz * 1.25) + 'px';
+      eyeOuter.style.boxShadow = '0 0 0 8px var(--bg), 0 0 0 9px var(--border), 0 0 80px rgba(74,32,128,0.4), 0 0 40px rgba(184,150,10,0.4)';
+    } else {
+      eyeSection.classList.remove('reading');
+      sizeEye();
+    }
+  }
+
+  // ── WHEEL ────────────────────────────────────────────────────────────────
+  const SVG_NS    = 'http://www.w3.org/2000/svg';
+  const wheelSvg  = document.getElementById('wheel-svg');
+  const SEG_COLORS= ['#4A2080','#1B6B4A','#7A2A18','#7A6210','#6B2048'];
+  // soft gradient highlights — just a touch lighter than base, not dramatic
+  const SEG_LIGHTS= ['#6B44A8','#2A8A5A','#A04030','#A08828','#903060'];
+  const CX = 110, CY = 110, R = 94; // slightly smaller R to leave room for outer ring
+  const R_OUTER = 106;
+  let wheelRot = 0, wheelSegs = SEG_COLORS.map(c => ({ color: c }));
+
+  function polar(deg, r) {
+    const rad = (deg - 90) * Math.PI / 180;
+    return { x: CX + r * Math.cos(rad), y: CY + r * Math.sin(rad) };
+  }
+
+  function drawWheel(segs) {
+    wheelSegs = segs;
+    wheelSvg.innerHTML = '';
+    const n = segs.length, step = 360 / n;
+    const defs = document.createElementNS(SVG_NS, 'defs');
+
+    // create radial gradient per segment
+    segs.forEach((seg, i) => {
+      const baseColor  = seg.color || SEG_COLORS[i % SEG_COLORS.length];
+      const lightIdx   = SEG_COLORS.indexOf(baseColor) !== -1 ? SEG_COLORS.indexOf(baseColor) : i % SEG_LIGHTS.length;
+      const lightColor = SEG_LIGHTS[lightIdx % SEG_LIGHTS.length];
+      const grad = document.createElementNS(SVG_NS, 'radialGradient');
+      grad.setAttribute('id', `wg${i}`);
+      // for single segment use dead center, otherwise offset toward segment midpoint
+      if (n === 1) {
+        grad.setAttribute('cx', '50%'); grad.setAttribute('cy', '50%'); grad.setAttribute('r', '80%');
+      } else {
+        const mid = i * step + step / 2;
+        const lp  = polar(mid, R * 0.45);
+        grad.setAttribute('cx', ((lp.x / (CX * 2)) * 100).toFixed(1) + '%');
+        grad.setAttribute('cy', ((lp.y / (CY * 2)) * 100).toFixed(1) + '%');
+        grad.setAttribute('r', '80%');
+      }
+      const s1 = document.createElementNS(SVG_NS, 'stop');
+      s1.setAttribute('offset', '0%'); s1.setAttribute('stop-color', lightColor);
+      const s2 = document.createElementNS(SVG_NS, 'stop');
+      s2.setAttribute('offset', '100%'); s2.setAttribute('stop-color', baseColor);
+      grad.appendChild(s1); grad.appendChild(s2);
+      defs.appendChild(grad);
+    });
+    wheelSvg.appendChild(defs);
+
+    // draw segments with gradient
+    segs.forEach((seg, i) => {
+      const a0 = i * step, a1 = (i + 1) * step;
+      const p0 = polar(a0, R), p1 = polar(a1, R);
+      let pathD;
+      if (n === 1) {
+        // full circle — two semicircle arcs
+        pathD = `M${CX},${CY - R} A${R},${R} 0 1 1 ${CX},${CY + R} A${R},${R} 0 1 1 ${CX},${CY - R} Z`;
+      } else {
+        pathD = `M${CX},${CY} L${p0.x},${p0.y} A${R},${R} 0 ${step>180?1:0} 1 ${p1.x},${p1.y} Z`;
+      }
+      const path = document.createElementNS(SVG_NS, 'path');
+      path.setAttribute('d', pathD);
+      path.setAttribute('fill', `url(#wg${i})`);
+      wheelSvg.appendChild(path);
+
+      // divider lines
+      const line = document.createElementNS(SVG_NS, 'line');
+      line.setAttribute('x1',CX); line.setAttribute('y1',CY);
+      line.setAttribute('x2',p0.x); line.setAttribute('y2',p0.y);
+      line.setAttribute('stroke','rgba(255,255,255,0.15)'); line.setAttribute('stroke-width','1.2');
+      wheelSvg.appendChild(line);
+
+      // segment labels
+      if (seg.label || n <= 2) {
+        const label = seg.label || (i === 0 ? 'YES' : 'NO');
+        const mid   = a0 + step / 2;
+        const lrOff = n <= 2 ? R * 0.52 : n <= 4 ? R * 0.58 : R * 0.62;
+        const lp    = polar(mid, lrOff);
+        // base font size from segment count
+        let fs = n <= 2 ? 18 : n <= 3 ? 13 : n <= 5 ? 11 : n <= 7 ? 9 : 8;
+        // shrink further based on label length
+        const len = label.length;
+        if (len > 6)  fs = Math.max(fs - 2, 7);
+        if (len > 9)  fs = Math.max(fs - 2, 6);
+        if (len > 12) fs = Math.max(fs - 1, 6);
+        // truncate to fit
+        const maxChars = n <= 2 ? 12 : n <= 4 ? 9 : n <= 6 ? 7 : 6;
+        const display = label.length > maxChars ? label.slice(0, maxChars - 1) + '…' : label;
+        const txt = document.createElementNS(SVG_NS, 'text');
+        txt.setAttribute('x', lp.x); txt.setAttribute('y', lp.y);
+        txt.setAttribute('text-anchor','middle'); txt.setAttribute('dominant-baseline','middle');
+        txt.setAttribute('fill','rgba(255,255,255,0.95)');
+        txt.setAttribute('font-family','Syne,sans-serif'); txt.setAttribute('font-weight','800');
+        txt.setAttribute('font-size', fs);
+        txt.setAttribute('transform', `rotate(${mid},${lp.x},${lp.y})`);
+        txt.textContent = display;
+        wheelSvg.appendChild(txt);
+      }
+    });
+
+    // ── OUTER DECORATIVE RING ──
+    const ring1 = document.createElementNS(SVG_NS, 'circle');
+    ring1.setAttribute('cx',CX); ring1.setAttribute('cy',CY); ring1.setAttribute('r', R_OUTER);
+    ring1.setAttribute('fill','none'); ring1.setAttribute('stroke','var(--gold)'); ring1.setAttribute('stroke-width','2');
+    wheelSvg.appendChild(ring1);
+
+    const ring2 = document.createElementNS(SVG_NS, 'circle');
+    ring2.setAttribute('cx',CX); ring2.setAttribute('cy',CY); ring2.setAttribute('r', R + 5);
+    ring2.setAttribute('fill','none'); ring2.setAttribute('stroke','var(--gold)'); ring2.setAttribute('stroke-width','0.5');
+    ring2.setAttribute('opacity','0.4');
+    wheelSvg.appendChild(ring2);
+
+    const ring3 = document.createElementNS(SVG_NS, 'circle');
+    ring3.setAttribute('cx',CX); ring3.setAttribute('cy',CY); ring3.setAttribute('r', R_OUTER - 4);
+    ring3.setAttribute('fill','none'); ring3.setAttribute('stroke','var(--gold)');
+    ring3.setAttribute('stroke-width','0.5'); ring3.setAttribute('opacity','0.25');
+    ring3.setAttribute('stroke-dasharray','3 7');
+    wheelSvg.appendChild(ring3);
+
+    for (let deg = 0; deg < 360; deg += 30) {
+      const isMajor = deg % 90 === 0;
+      const ro = polar(deg, R_OUTER - 1);
+      const ri = polar(deg, R_OUTER - (isMajor ? 10 : 6));
+      const tick = document.createElementNS(SVG_NS, 'line');
+      tick.setAttribute('x1', ro.x); tick.setAttribute('y1', ro.y);
+      tick.setAttribute('x2', ri.x); tick.setAttribute('y2', ri.y);
+      tick.setAttribute('stroke','var(--gold)');
+      tick.setAttribute('stroke-width', isMajor ? '1.2' : '0.7');
+      tick.setAttribute('opacity', isMajor ? '0.7' : '0.4');
+      wheelSvg.appendChild(tick);
+    }
+    for (let deg = 0; deg < 360; deg += 10) {
+      if (deg % 30 === 0) continue;
+      const ro = polar(deg, R_OUTER - 1);
+      const ri = polar(deg, R_OUTER - 4);
+      const tick = document.createElementNS(SVG_NS, 'line');
+      tick.setAttribute('x1', ro.x); tick.setAttribute('y1', ro.y);
+      tick.setAttribute('x2', ri.x); tick.setAttribute('y2', ri.y);
+      tick.setAttribute('stroke','var(--gold)'); tick.setAttribute('stroke-width','0.5');
+      tick.setAttribute('opacity','0.25');
+      wheelSvg.appendChild(tick);
+    }
+    [0, 90, 180, 270].forEach(deg => {
+      const rp = polar(deg, R_OUTER - 14);
+      const sym = document.createElementNS(SVG_NS, 'text');
+      sym.setAttribute('x', rp.x); sym.setAttribute('y', rp.y);
+      sym.setAttribute('text-anchor','middle'); sym.setAttribute('dominant-baseline','middle');
+      sym.setAttribute('fill','var(--gold)'); sym.setAttribute('font-size','7');
+      sym.setAttribute('opacity','0.65'); sym.setAttribute('font-family','serif');
+      sym.textContent = '✦';
+      wheelSvg.appendChild(sym);
+    });
+
+    // ── CENTRE ──
+    const cc = document.createElementNS(SVG_NS, 'circle');
+    cc.setAttribute('cx',CX); cc.setAttribute('cy',CY); cc.setAttribute('r',20);
+    cc.setAttribute('fill','var(--bg)'); cc.setAttribute('stroke','var(--gold)'); cc.setAttribute('stroke-width','1.5');
+    wheelSvg.appendChild(cc);
+    const cc2 = document.createElementNS(SVG_NS, 'circle');
+    cc2.setAttribute('cx',CX); cc2.setAttribute('cy',CY); cc2.setAttribute('r',15);
+    cc2.setAttribute('fill','none'); cc2.setAttribute('stroke','var(--gold)');
+    cc2.setAttribute('stroke-width','0.5'); cc2.setAttribute('opacity','0.4');
+    wheelSvg.appendChild(cc2);
+    const ct = document.createElementNS(SVG_NS, 'text');
+    ct.setAttribute('x',CX); ct.setAttribute('y',CY+1);
+    ct.setAttribute('text-anchor','middle'); ct.setAttribute('dominant-baseline','middle');
+    ct.setAttribute('fill','var(--gold)'); ct.setAttribute('font-size','14');
+    ct.textContent = '✦';
+    wheelSvg.appendChild(ct);
+
+    wheelSvg.style.transform = `rotate(${wheelRot}deg)`;
+  }
+
+  function resizeWheel() {
+    const w = window.innerWidth;
+    const sz = w <= 480 ? 230 : w <= 860 ? 290 : Math.min(Math.floor(w * 0.52 - 80), 400);
+    wheelSvg.setAttribute('width', sz); wheelSvg.setAttribute('height', sz);
+  }
+  function resizeCoin() {
+    const w = window.innerWidth;
+    // in coin mode the left col is full width, so coin can be much larger
+    const isCoinMode = document.body.classList.contains('mode-coin');
+    const available = isCoinMode ? w - 80 : Math.floor(w * 0.52) - 80;
+    const sz = Math.min(Math.max(available, 200), isCoinMode ? 420 : 260);
+    const s = sz + 'px';
+    [document.getElementById('coin'), document.querySelector('.coin-scene'), document.querySelector('.coin-glow')]
+      .forEach(el => { if (el) { el.style.width = s; el.style.height = s; } });
+    [document.getElementById('coin-heads-svg'), document.getElementById('coin-tails-svg')]
+      .forEach(el => { if (el) { el.setAttribute('width', sz); el.setAttribute('height', sz); } });
+  }
+  resizeWheel(); resizeCoin();
+  window.addEventListener('resize', () => { resizeWheel(); resizeCoin(); sizeEye(); });
+
+  // ── WHEEL IDLE ROTATION ──────────────────────────────────────────────────
+  function startWheelIdle() {
+    if (wheelIdleActive) return;
+    wheelIdleActive = true;
+    wheelIdleLast = null;
+    function idleFrame(ts) {
+      if (!wheelIdleActive) return;
+      if (!wheelIdleLast) wheelIdleLast = ts;
+      const dt = ts - wheelIdleLast; wheelIdleLast = ts;
+      wheelIdleAngle = (wheelIdleAngle + (dt / 18000) * 360) % 360;
+      wheelSvg.style.transform = `rotate(${wheelRot + wheelIdleAngle}deg)`;
+      wheelIdleRAF = requestAnimationFrame(idleFrame);
+    }
+    wheelIdleRAF = requestAnimationFrame(idleFrame);
+  }
+
+  function stopWheelIdle() {
+    wheelIdleActive = false;
+    if (wheelIdleRAF) cancelAnimationFrame(wheelIdleRAF);
+    wheelIdleAngle = 0;
+  }
+
+  function cbEase(x1,y1,x2,y2,t) {
+    function bx(u){return 3*x1*u*(1-u)*(1-u)+3*x2*u*u*(1-u)+u*u*u;}
+    function by(u){return 3*y1*u*(1-u)*(1-u)+3*y2*u*u*(1-u)+u*u*u;}
+    let lo=0,hi=1,mid=.5;
+    for(let i=0;i<22;i++){mid=(lo+hi)/2;(bx(mid)<t)?lo=mid:hi=mid;}
+    return by(mid);
+  }
+
+  function pulseWinningSegment(idx) {
+    // briefly brighten the winning segment by overlaying a semi-transparent white flash
+    const n = wheelSegs.length;
+    const step = 360 / n;
+    const a0 = idx * step, a1 = (idx + 1) * step;
+    const p0 = polar(a0, R), p1 = polar(a1, R);
+    let pathD;
+    if (n === 1) {
+      pathD = `M${CX},${CY - R} A${R},${R} 0 1 1 ${CX},${CY + R} A${R},${R} 0 1 1 ${CX},${CY - R} Z`;
+    } else {
+      pathD = `M${CX},${CY} L${p0.x},${p0.y} A${R},${R} 0 ${step>180?1:0} 1 ${p1.x},${p1.y} Z`;
+    }
+    const flash = document.createElementNS(SVG_NS, 'path');
+    flash.setAttribute('d', pathD);
+    flash.setAttribute('fill', 'rgba(255,255,255,0.35)');
+    flash.setAttribute('opacity', '0');
+    flash.style.transition = 'opacity 0.15s ease';
+    wheelSvg.appendChild(flash);
+    // pulse: fade in then out
+    requestAnimationFrame(() => {
+      flash.style.opacity = '1';
+      setTimeout(() => {
+        flash.style.transition = 'opacity 0.4s ease';
+        flash.style.opacity = '0';
+        setTimeout(() => flash.remove(), 500);
+      }, 200);
+    });
+  }
+
+  let spinning = false, flipping = false;
+  let wheelIdleAngle = 0, wheelIdleActive = false, wheelIdleRAF = null, wheelIdleLast = null;
+  const consultBtn = document.getElementById('consult-btn');
+
+  function spinWheel(cb, usePickOneDrama = false) {
+    if (spinning) return;
+    spinning = true;
+    stopWheelIdle();
+    consultBtn.disabled = true; consultBtn.textContent = '✦ consulting... ✦';
+
+    // ── D: needle glow ──
+    const needleEl = document.querySelector('.needle');
+    if (needleEl) needleEl.classList.add('spinning');
+
+    const n      = wheelSegs.length;
+    const step   = 360 / n;
+    const winIdx = Math.floor(Math.random() * n);
+    const segAngleForWin = (360 - (winIdx * step + step / 2) + 360) % 360;
+    const currentNorm    = ((wheelRot % 360) + 360) % 360;
+    let extra = 5 * 360 + ((segAngleForWin - currentNorm + 360) % 360);
+    extra += (Math.random() - 0.5) * (step * 0.45);
+
+    const target = wheelRot + extra;
+    const start  = wheelRot;
+    const dur    = 3500;
+    const t0     = performance.now();
+
+    function frame(now) {
+      const p = Math.min((now - t0) / dur, 1);
+      wheelRot = start + (target - start) * cbEase(0.17, 0.67, 0.12, 0.99, p);
+      wheelSvg.style.transform = `rotate(${wheelRot}deg)`;
+      if (p < 1) { requestAnimationFrame(frame); return; }
+      wheelRot = target; spinning = false;
+      if (needleEl) needleEl.classList.remove('spinning');
+      consultBtn.disabled = false; consultBtn.textContent = '✦ consult the oracle ✦';
+      if (usePickOneDrama) {
+        landingEffect(winIdx, () => { cb(winIdx); if (mode === 'pickone') startWheelIdle(); });
+      } else {
+        cb(winIdx);
+        if (mode === 'pickone') startWheelIdle();
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  // ── LANDING EFFECT: ripple rings + particle burst ─────────────────────────
+  function landingEffect(winIdx, cb) {
+    const container = document.getElementById('wheel-container');
+    const svgRect   = wheelSvg.getBoundingClientRect();
+    const contRect  = container.getBoundingClientRect();
+    const cx = svgRect.left - contRect.left + svgRect.width  / 2;
+    const cy = svgRect.top  - contRect.top  + svgRect.height / 2;
+    const r  = svgRect.width / 2;
+
+    // ── B: Ripple rings ──
+    [0, 120, 240].forEach(delay => {
+      const ring = document.createElement('div');
+      ring.style.cssText = `
+        position:absolute;
+        left:${cx}px; top:${cy}px;
+        width:0; height:0;
+        border-radius:50%;
+        border:1.5px solid var(--gold);
+        transform:translate(-50%,-50%);
+        opacity:0.9;
+        pointer-events:none;
+        z-index:10;
+        animation: ripple-out 0.9s ease-out ${delay}ms forwards;
+      `;
+      container.appendChild(ring);
+      setTimeout(() => ring.remove(), delay + 950);
+    });
+
+    // ── A: Particle burst ──
+    const SYMBOLS = ['✦', '·', '◆', '✦', '·'];
+    const particleCount = 10;
+    for (let i = 0; i < particleCount; i++) {
+      const angle  = (i / particleCount) * 360;
+      const spread = 20 + Math.random() * 30; // deg spread
+      const finalAngle = angle + (Math.random() - 0.5) * spread;
+      const dist   = r * (0.35 + Math.random() * 0.45);
+      const rad    = (finalAngle - 90) * Math.PI / 180;
+      const tx     = Math.cos(rad) * dist;
+      const ty     = Math.sin(rad) * dist;
+      const sym    = SYMBOLS[i % SYMBOLS.length];
+      const fs     = 8 + Math.random() * 8;
+      const delay  = Math.random() * 80;
+
+      const p = document.createElement('div');
+      p.textContent = sym;
+      p.style.cssText = `
+        position:absolute;
+        left:${cx}px; top:${cy}px;
+        transform:translate(-50%,-50%);
+        font-family:serif;
+        font-size:${fs}px;
+        color:var(--gold-bright);
+        pointer-events:none;
+        z-index:11;
+        opacity:1;
+        animation: particle-fly 0.7s ease-out ${delay}ms forwards;
+        --tx:${tx}px; --ty:${ty}px;
+      `;
+      container.appendChild(p);
+      setTimeout(() => p.remove(), delay + 750);
+    }
+
+    // trigger callback after effect peaks
+    setTimeout(cb, 320);
+  }
+
+  wheelSvg.addEventListener('click', () => { if (!spinning) consultBtn.click(); });
+  wheelSvg.addEventListener('touchend', e => { e.preventDefault(); if (!spinning) consultBtn.click(); }, { passive: false });
+
+  // ── COPY ─────────────────────────────────────────────────────────────────
+  const ORACLE_QUESTIONS = [ "what do you seek an answer to?" ];
+  const READING_PHRASES = [
+    "reading between the lines you didn't write...",
+    "scanning the subtext of your silence...",
+    "the oracle sees what you meant to say...",
+    "consulting forces beyond your comprehension...",
+    "cross-referencing with the archive of all decisions...",
+    "your energy is very loud right now...",
+    "the patterns are becoming clear...",
+    "processing your honesty (and your evasions)...",
+  ];
+  const SPIN_RESPONSES = [
+    { answer: "yes. burn the plan.",         line: "the oracle smelled the hesitation from here." },
+    { answer: "do it. tell no one.",         line: "some moves don't need an audience." },
+    { answer: "stop asking. start.",         line: "the window is open. it won't be." },
+    { answer: "yes. and make it obvious.",   line: "subtlety is for people who have more time." },
+    { answer: "the answer is already yes.",  line: "you knew that before you typed anything." },
+    { answer: "not yet. but soon.",          line: "the timing will never be perfect. you know this." },
+    { answer: "you already know.",           line: "you came here for confirmation, not revelation." },
+    { answer: "rest first.",                 line: "the decision will still be there after you sleep." },
+    { answer: "let it go.",                  line: "some doors are walls. the oracle has checked." },
+    { answer: "take up more space.",         line: "the room is yours. act like it." },
+    { answer: "do it. look unbothered.",     line: "they'll wonder. let them." },
+    { answer: "make it everyone's problem.", line: "you've been quiet long enough." },
+    { answer: "act like you've already won.",line: "because in every version that matters, you have." },
+    { answer: "one small step. just one.",   line: "you don't have to leap. you just have to move." },
+    { answer: "send the draft.",             line: "call it a draft. drafts are allowed to be imperfect." },
+    { answer: "it will be fine.",            line: "statistically, historically, repeatedly: fine." },
+    { answer: "no. not this one.",           line: "you already knew. you just wanted a witness." },
+    { answer: "the obstacle is the path.",   line: "unfortunately." },
+  ];
+  const YES_LINES     = ["and do it before you change your mind in 4 minutes.","you knew this already.","stop waiting for a better moment.","the stars have spoken. we're not doing notes.","now stop asking and start."];
+  const NO_LINES      = ["not this. not now. not yet.","the oracle has saved you. you're welcome.","trust the no. it knows something.","redirect. there's a better version of this.","some doors are walls in disguise."];
+  const MAYBE_LINES   = ["the oracle is not in the business of hedging. and yet.", "ask again when you've made up your own mind first.", "that's a maybe. which usually means no.", "even the oracle has its limits.", "flip the coin. this one's too close to call."];
+
+  const YESNO_ANSWERS = [
+    { answer: 'YES.',   lines: YES_LINES,   weight: 4 },
+    { answer: 'NO.',    lines: NO_LINES,    weight: 4 },
+    { answer: 'MAYBE.', lines: MAYBE_LINES, weight: 1 },
+  ];
+
+  let yesnoReading = false;
+
+  function doYesNo() {
+    if (yesnoReading) return;
+    yesnoReading = true;
+    setEyeReading(true);
+    setEyeStatus('the oracle considers...');
+
+    setTimeout(() => {
+      // weighted random pick
+      const pool = [];
+      YESNO_ANSWERS.forEach(a => { for (let i = 0; i < a.weight; i++) pool.push(a); });
+      const chosen = pool[Math.floor(Math.random() * pool.length)];
+      const line   = pick(chosen.lines);
+      setEyeReading(false);
+      setEyeStatus('it has spoken.');
+      yesnoReading = false;
+      showOverlay(chosen.answer, line, () => {
+        const lr  = document.getElementById('lr-spin-eye');
+        const lra = document.getElementById('lra-spin-eye');
+        const lrl = document.getElementById('lrl-spin-eye');
+        lra.textContent = chosen.answer;
+        lrl.textContent = line; lrl.style.display = '';
+        lr.classList.add('show');
+        setEyeStatus('it sees. it knows. it judges.');
+      });
+    }, 1800);
+  }
+
+  // only the iris triggers yes/no
+  document.getElementById('eye-iris').addEventListener('click', e => {
+    if (mode === 'spin') { e.stopPropagation(); doYesNo(); }
+  });
+  document.getElementById('eye-iris').addEventListener('touchend', e => {
+    if (mode === 'spin') { e.preventDefault(); e.stopPropagation(); doYesNo(); }
+  }, { passive: false });
+
+  // enter key in input triggers yes/no
+  const eyeInput = document.getElementById('oracle-eye-input');
+  if (eyeInput) {
+    eyeInput.addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); doYesNo(); }
+    });
+  }
+  const PICKONE_LINES = ["the wheel has eliminated the competition.","it was always going to be this one.","your hesitation about this result is noted. do it anyway.","the others never stood a chance.","destiny, apparently, is very decisive.","consider the alternatives grieving in silence."];
+  const HEADS_LINES   = ["the universe said yes to your face.","heads. read into that however you like.","decisive. clean. no notes.","heads. you were right to check."];
+  const TAILS_LINES   = ["tails. pivot accordingly.","not what you wanted? flip again. (don't flip again.)","tails. the coin is also tired of your indecision.","tails. the oracle respects the result even if you don't."];
+  const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+
+  // ── SPIN FLOW ────────────────────────────────────────────────────────────
+  let spinReading = false;
+
+  function setSpinStage(id) {
+    document.querySelectorAll('.spin-stage').forEach(s => s.classList.remove('on'));
+    document.getElementById(id).classList.add('on');
+  }
+
+  function setOracleQuestion() {
+    const el = document.getElementById('oracle-question-above');
+    if (el) el.textContent = pick(ORACLE_QUESTIONS);
+  }
+  setOracleQuestion();
+
+  function startSpinReading() {
+    if (spinReading) return;
+    spinReading = true;
+    setSpinStage('spin-stage-reading');
+    setEyeReading(true);
+    setEyeStatus('the oracle is reading you...');
+
+    const phrases = [pick(READING_PHRASES), pick(READING_PHRASES), pick(READING_PHRASES)];
+    const rtEl = document.getElementById('reading-text');
+    let i = 0;
+
+    function nextPhrase() {
+      rtEl.style.opacity = '0';
+      setTimeout(() => {
+        rtEl.textContent = phrases[i];
+        rtEl.style.transition = 'opacity 0.5s';
+        rtEl.style.opacity = '1';
+        i++;
+        if (i < phrases.length) setTimeout(nextPhrase, 1100);
+        else setTimeout(revealSpinResult, 900);
+      }, 400);
+    }
+    nextPhrase();
+  }
+
+  function revealSpinResult() {
+    const result = pick(SPIN_RESPONSES);
+    setEyeReading(false);
+    setEyeStatus('it has decided.');
+    spinReading = false;
+
+    showOverlay(result.answer, result.line, () => {
+      // show in eye's last reading card
+      const lr  = document.getElementById('lr-spin-eye');
+      const lra = document.getElementById('lra-spin-eye');
+      const lrl = document.getElementById('lrl-spin-eye');
+      lra.textContent = result.answer;
+      lrl.textContent = result.line; lrl.style.display = '';
+      lr.classList.add('show');
+      setSpinStage('spin-stage-ask');
+      document.getElementById('answer-textarea').value = '';
+      setEyeStatus('it sees. it knows. it judges.');
+    });
+  }
+
+  document.getElementById('receive-btn').addEventListener('click', startSpinReading);
+  document.getElementById('answer-textarea').addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); startSpinReading(); }
+  });
+
+  // ── NAV ──────────────────────────────────────────────────────────────────
+  const tabs = document.querySelectorAll('.nav-tab');
+  let mode = 'spin';
+
+  drawWheel([{ label: 'NO', color: '#6B2048' }, { label: 'YES', color: '#1B6B4A' }]);
+
+  tabs.forEach(tab => tab.addEventListener('click', () => {
+    tabs.forEach(t => t.classList.remove('on'));
+    tab.classList.add('on');
+    mode = tab.dataset.mode;
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('on'));
+    document.getElementById('panel-' + mode).classList.add('on');
+
+    const eyeSec   = document.getElementById('eye-section');
+    const wheelSec = document.getElementById('wheel-section');
+    const coinSec  = document.getElementById('coin-section');
+    const leftDiv  = document.getElementById('left-divider');
+    const leftLbl  = document.getElementById('left-label');
+
+    eyeSec.classList.toggle('active', mode === 'spin');
+    eyeSec.style.display   = mode === 'spin' ? 'flex' : 'none';
+    wheelSec.style.display = mode === 'pickone' ? 'flex' : 'none';
+    coinSec.style.display  = mode === 'coin' ? 'flex' : 'none';
+    leftDiv.style.display  = mode === 'pickone' ? 'block' : 'none';
+    consultBtn.style.display = mode === 'pickone' ? 'block' : 'none';
+    document.getElementById('vibe-section').style.display = 'none';
+    leftLbl.textContent = mode === 'coin' ? 'the coin' : mode === 'pickone' ? 'the wheel' : 'the oracle';
+
+    document.body.classList.toggle('mode-coin', mode === 'coin');
+    document.body.classList.toggle('mode-oracle', mode === 'spin');
+    if (mode === 'coin') resizeCoin();
+    if (mode === 'spin') sizeEye();
+    if (mode === 'spin') { setEyeReading(false); setEyeStatus('it sees. it knows. it judges.'); }
+    else if (mode === 'pickone') { rebuildWheelFromTags(); startWheelIdle(); }
+    else { stopWheelIdle(); }
+  }));
+
+  // ── PICK ONE ─────────────────────────────────────────────────────────────
+  let options = [];
+
+  function rebuildWheelFromTags() {
+    if (options.length >= 1) {
+      drawWheel(options.map((o,i) => ({ color: SEG_COLORS[i % SEG_COLORS.length], label: o })));
+    } else {
+      drawWheel(SEG_COLORS.map(c => ({ color: c })));
+    }
+  }
+
+  // segment colors and their light text colors for tags
+  const SEG_TAG_COLORS = [
+    { bg: 'rgba(74,32,128,0.12)',  border: '#4A2080', text: '#3A1868' },
+    { bg: 'rgba(27,107,74,0.12)',  border: '#1B6B4A', text: '#145A3A' },
+    { bg: 'rgba(122,42,24,0.12)', border: '#7A2A18', text: '#6A2010' },
+    { bg: 'rgba(122,98,16,0.12)', border: '#7A6210', text: '#5A4A08' },
+    { bg: 'rgba(107,32,72,0.12)', border: '#6B2048', text: '#5A1840' },
+  ];
+  const SEG_TAG_DARK = [
+    { bg: 'rgba(74,32,128,0.2)',  border: '#4A2080', text: '#B090E8' },
+    { bg: 'rgba(27,107,74,0.2)',  border: '#1B6B4A', text: '#60C898' },
+    { bg: 'rgba(122,42,24,0.2)', border: '#7A2A18', text: '#E08070' },
+    { bg: 'rgba(122,98,16,0.2)', border: '#7A6210', text: '#D0B060' },
+    { bg: 'rgba(107,32,72,0.2)', border: '#6B2048', text: '#D880A8' },
+  ];
+
+  const FATE_LINES = [
+    'the wheel holds {n} fates.',
+    '{n} paths. one destiny.',
+    'the oracle sees {n} possibilities.',
+    '{n} options. the wheel will decide.',
+  ];
+
+  function updateFateLine() {
+    const fateEl  = document.getElementById('pickone-fate');
+    const fateText= document.getElementById('pickone-fate-text');
+    if (options.length >= 2) {
+      const tmpl = FATE_LINES[Math.floor(options.length * 17 % FATE_LINES.length)];
+      fateText.textContent = tmpl.replace('{n}', options.length);
+      fateEl.style.display = 'block';
+    } else {
+      fateEl.style.display = 'none';
+    }
+  }
+
+  function renderTags() {
+    const container = document.getElementById('option-tags');
+    const isDark = html.getAttribute('data-theme') === 'dark';
+    container.innerHTML = '';
+    options.forEach((opt, i) => {
+      const colors = isDark ? SEG_TAG_DARK[i % 5] : SEG_TAG_COLORS[i % 5];
+      const tag = document.createElement('div');
+      tag.className = 'option-tag';
+      tag.style.background   = colors.bg;
+      tag.style.borderColor  = colors.border;
+      tag.style.color        = colors.text;
+      tag.innerHTML = `<span>${opt}</span><button class="option-tag-remove" data-i="${i}" title="remove" style="color:${colors.text}">×</button>`;
+      container.appendChild(tag);
+    });
+    container.querySelectorAll('.option-tag-remove').forEach(btn => {
+      btn.addEventListener('click', () => {
+        options.splice(parseInt(btn.dataset.i), 1);
+        renderTags();
+        updateFateLine();
+        if (mode === 'pickone') rebuildWheelFromTags();
+      });
+    });
+    const helper = document.getElementById('pickone-helper');
+    if (helper) helper.textContent = '';
+    updateFateLine();
+  }
+
+  function addOption() {
+    const input = document.getElementById('option-input');
+    const val = input.value.trim();
+    if (!val) return;
+    options.push(val);
+    input.value = '';
+    renderTags();
+    updateFateLine();
+    if (mode === 'pickone') rebuildWheelFromTags();
+    input.focus();
+  }
+
+  document.getElementById('option-add-btn').addEventListener('click', addOption);
+  document.getElementById('option-input').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); addOption(); } });
+
+  // ── CONSULT (yesno + pickone) ─────────────────────────────────────────────
+  consultBtn.addEventListener('click', () => {
+    if (mode === 'yesno') {
+      drawWheel([{ label: 'NO', color: '#6B2048' }, { label: 'YES', color: '#1B6B4A' }]);
+      spinWheel(idx => {
+        const yes = idx === 1;
+        const answer = yes ? 'YES.' : 'NO.';
+        const line = pick(yes ? YES_LINES : NO_LINES);
+        showOverlay(answer, line, () => showLastReading('lr-yesno','lra-yesno','lrl-yesno', answer, line));
+      }, false);
+    } else if (mode === 'pickone') {
+      if (options.length < 1) { showToast('add at least one option first'); return; }
+      drawWheel(options.map((o,i) => ({ color: SEG_COLORS[i % SEG_COLORS.length], label: o })));
+      spinWheel(idx => {
+        const chosen = options[idx % options.length];
+        const display = chosen.length > 28 ? chosen.slice(0, 27) + '…' : chosen;
+        const line = pick(PICKONE_LINES);
+        showOverlay(display, line, () => showLastReading('lr-pickone','lra-pickone','lrl-pickone', display, line));
+      }, true);
+    }
+  });
+
+  // ── COIN ─────────────────────────────────────────────────────────────────
+  const flipBtn = document.getElementById('flip-btn');
+  const coinEl  = document.getElementById('coin');
+  const tapHint = document.getElementById('coin-tap-hint');
+  let coinRot = 0;
+
+  function doFlip() {
+    if (flipping) return;
+    flipping = true;
+    if (tapHint) tapHint.style.opacity = '0.4';
+    const isHeads = Math.random() < 0.5;
+    const halfRots = (6 + Math.floor(Math.random() * 3)) * 2 + (isHeads ? 0 : 1);
+    const target = coinRot + halfRots * 180, start = coinRot, dur = 1400, t0 = performance.now();
+    function frame(now) {
+      const p = Math.min((now - t0) / dur, 1);
+      coinEl.style.transform = `rotateY(${start + (target - start) * (1 - Math.pow(1 - p, 3))}deg)`;
+      if (p < 1) { requestAnimationFrame(frame); return; }
+      coinRot = target; flipping = false;
+      if (tapHint) { tapHint.textContent = 'tap again to flip'; tapHint.style.opacity = '1'; }
+      const answer = isHeads ? 'HEADS.' : 'TAILS.';
+      const line = pick(isHeads ? HEADS_LINES : TAILS_LINES);
+      showOverlay(answer, line, () => {
+        const lr = document.getElementById('lr-coin');
+        document.getElementById('lra-coin').textContent = answer;
+        const lrl = document.getElementById('lrl-coin');
+        lrl.textContent = line; lrl.style.display = '';
+        lr.classList.add('show');
+      });
+    }
+    requestAnimationFrame(frame);
+  }
+
+  coinEl.addEventListener('click', doFlip);
+  coinEl.addEventListener('touchend', e => { e.preventDefault(); doFlip(); }, { passive: false });
+
+})();
+</script>
+
+
+</body></html>
